@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shirt Quality Agent — Full System Architecture</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0a0e1a;
+  --surface: #111827;
+  --surface-2: #1a2235;
+  --border: #1e293b;
+  --border-active: #334155;
+  --text: #f1f5f9;
+  --text-2: #94a3b8;
+  --text-3: #64748b;
+  --blue: #3b82f6;
+  --cyan: #06b6d4;
+  --purple: #8b5cf6;
+  --green: #10b981;
+  --orange: #f59e0b;
+  --red: #ef4444;
+  --pink: #ec4899;
+  --mono: 'SF Mono', 'Cascadia Code', 'Fira Code', monospace;
+  --sans: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+}
+
+html, body { height: 100%; font-family: var(--sans); background: var(--bg); color: var(--text); }
+body { display: flex; flex-direction: column; overflow-x: hidden; }
+
+/* ===== HEADER ===== */
+.header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 32px;
+  background: linear-gradient(180deg, rgba(17,24,39,0.98), rgba(10,14,26,0.98));
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 100;
+  backdrop-filter: blur(12px);
+}
+.header-left { display: flex; align-items: center; gap: 14px; }
+.logo {
+  width: 40px; height: 40px; border-radius: 10px;
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6, #06b6d4);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 800;
+  box-shadow: 0 4px 16px rgba(59,130,246,0.3);
+}
+.header-title { font-size: 18px; font-weight: 700; letter-spacing: -0.5px; }
+.header-subtitle { font-size: 11px; color: var(--text-3); margin-top: 2px; }
+.nav-tabs { display: flex; gap: 4px; background: var(--surface); padding: 4px; border-radius: 10px; border: 1px solid var(--border); }
+.nav-tab {
+  padding: 8px 18px; border-radius: 8px; font-size: 12.5px; font-weight: 600;
+  cursor: pointer; border: none; background: none; color: var(--text-3); transition: all 0.2s;
+}
+.nav-tab:hover { color: var(--text-2); }
+.nav-tab.active { background: var(--blue); color: #fff; box-shadow: 0 2px 12px rgba(59,130,246,0.3); }
+
+/* ===== PAGES ===== */
+.page { display: none; flex: 1; overflow-y: auto; }
+.page.active { display: block; }
+.page-content { max-width: 1300px; margin: 0 auto; padding: 32px; }
+
+/* ===== SECTION ===== */
+section { margin-bottom: 48px; }
+section h2 {
+  font-size: 22px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 8px;
+  background: linear-gradient(135deg, var(--text), var(--text-2));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+section .section-desc { color: var(--text-2); font-size: 14px; line-height: 1.7; margin-bottom: 24px; max-width: 800px; }
+
+/* ===== ARCHITECTURE DIAGRAM ===== */
+.arch-diagram {
+  position: relative; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 16px; padding: 40px 32px; overflow: hidden; min-height: 700px;
+}
+.arch-diagram::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 20% 30%, rgba(6,182,212,0.05), transparent 50%),
+              radial-gradient(ellipse at 70% 60%, rgba(139,92,246,0.04), transparent 45%),
+              radial-gradient(ellipse at 50% 90%, rgba(245,158,11,0.03), transparent 40%);
+}
+.arch-svg { width: 100%; height: 620px; }
+
+/* ===== GRID CARDS ===== */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  padding: 22px; transition: all 0.2s;
+}
+.card:hover { border-color: var(--border-active); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+.card-icon { font-size: 28px; margin-bottom: 12px; }
+.card-title { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+.card-desc { font-size: 13px; color: var(--text-2); line-height: 1.6; }
+.card-badge {
+  display: inline-block; padding: 3px 10px; border-radius: 6px; font-size: 11px;
+  font-weight: 600; margin-top: 10px; text-transform: uppercase; letter-spacing: 0.5px;
+}
+.badge-blue { background: rgba(59,130,246,0.1); color: var(--blue); }
+.badge-purple { background: rgba(139,92,246,0.1); color: var(--purple); }
+.badge-green { background: rgba(16,185,129,0.1); color: var(--green); }
+.badge-orange { background: rgba(245,158,11,0.1); color: var(--orange); }
+.badge-red { background: rgba(239,68,68,0.1); color: var(--red); }
+.badge-cyan { background: rgba(6,182,212,0.1); color: var(--cyan); }
+
+/* ===== FLOW DIAGRAM ===== */
+.flow-section { margin-bottom: 40px; }
+.flow-title { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.flow-title h3 { font-size: 16px; font-weight: 700; }
+.flow-dot { width: 10px; height: 10px; border-radius: 50%; }
+.flow-steps {
+  display: flex; align-items: flex-start; gap: 0; overflow-x: auto; padding: 16px 0;
+}
+.flow-step {
+  display: flex; flex-direction: column; align-items: center; min-width: 140px; position: relative;
+}
+.flow-step-icon {
+  width: 56px; height: 56px; border-radius: 14px; display: flex; align-items: center;
+  justify-content: center; font-size: 24px; margin-bottom: 10px; position: relative; z-index: 1;
+}
+.flow-step-label { font-size: 12px; font-weight: 600; text-align: center; }
+.flow-step-sub { font-size: 10px; color: var(--text-3); text-align: center; margin-top: 3px; }
+.flow-arrow {
+  position: absolute; top: 28px; right: -20px; font-size: 16px; color: var(--text-3); z-index: 0;
+}
+
+/* ===== DATA TABLE ===== */
+.data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.data-table th {
+  text-align: left; padding: 12px 16px; background: var(--surface-2);
+  font-weight: 600; color: var(--text-2); border-bottom: 1px solid var(--border);
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px;
+}
+.data-table td { padding: 12px 16px; border-bottom: 1px solid var(--border); }
+.data-table tr:hover td { background: rgba(59,130,246,0.03); }
+
+/* ===== CODE BLOCK ===== */
+.code-block {
+  background: #0d1117; border: 1px solid var(--border); border-radius: 10px;
+  padding: 18px 22px; font-family: var(--mono); font-size: 12px; line-height: 1.7;
+  color: var(--text-2); overflow-x: auto; white-space: pre;
+}
+.code-block .kw { color: #ff7b72; }
+.code-block .str { color: #a5d6ff; }
+.code-block .fn { color: #d2a8ff; }
+.code-block .cm { color: #8b949e; }
+.code-block .num { color: #79c0ff; }
+
+/* ===== STATS ROW ===== */
+.stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 32px; }
+.stat-item {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 20px; text-align: center;
+}
+.stat-number { font-size: 32px; font-weight: 800; line-height: 1; margin-bottom: 6px; }
+.stat-label { font-size: 12px; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 500; }
+
+/* ===== LAYER SCHEMA ===== */
+.layer-list { display: flex; flex-direction: column; gap: 12px; }
+.layer-item {
+  display: flex; gap: 16px; align-items: flex-start;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px;
+}
+.layer-num {
+  width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center;
+  justify-content: center; font-weight: 800; font-size: 14px; flex-shrink: 0;
+}
+.layer-content { flex: 1; }
+.layer-content h4 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+.layer-content p { font-size: 12px; color: var(--text-2); line-height: 1.6; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .header { flex-direction: column; gap: 12px; padding: 14px 16px; }
+  .page-content { padding: 20px 16px; }
+  .card-grid { grid-template-columns: 1fr; }
+  .stats-row { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-left">
+    <div class="logo">SQ</div>
+    <div>
+      <div class="header-title">Shirt Quality Agent</div>
+      <div class="header-subtitle">AI-Powered Graphic T-Shirt Quality Assessment on AWS Bedrock</div>
+    </div>
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" data-page="overview">Overview</button>
+    <button class="nav-tab" data-page="architecture">Architecture</button>
+    <button class="nav-tab" data-page="flows">Data Flows</button>
+    <button class="nav-tab" data-page="kb">Knowledge Base</button>
+    <button class="nav-tab" data-page="review">Human Review</button>
+    <button class="nav-tab" data-page="api">API & MCP</button>
+  </div>
+</header>
+
+<!-- ===== OVERVIEW PAGE ===== -->
+<div class="page active" id="page-overview">
+<div class="page-content">
+  <section>
+    <h2>System Overview</h2>
+    <p class="section-desc">
+      A production-grade AI agent system on AWS Bedrock that evaluates graphic design t-shirt print quality from images.
+      The agent uses RAG (Retrieval-Augmented Generation) with a comprehensive knowledge base of quality standards, labeled samples,
+      and human-reviewed decisions to make PASS/CONDITIONAL/FAIL assessments with confidence scores.
+    </p>
+    <div class="stats-row">
+      <div class="stat-item"><div class="stat-number" style="color:var(--purple)">Opus 4.6</div><div class="stat-label">Agent Model</div></div>
+      <div class="stat-item"><div class="stat-number" style="color:var(--cyan)">31</div><div class="stat-label">KB Documents Indexed</div></div>
+      <div class="stat-item"><div class="stat-number" style="color:var(--green)">14</div><div class="stat-label">Labeled Samples</div></div>
+      <div class="stat-item"><div class="stat-number" style="color:var(--orange)">7</div><div class="stat-label">Annotation Layers</div></div>
+      <div class="stat-item"><div class="stat-number" style="color:var(--blue)">6</div><div class="stat-label">Quality Dimensions</div></div>
+      <div class="stat-item"><div class="stat-number" style="color:var(--red)">100%</div><div class="stat-label">Audit Coverage</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Key Capabilities</h2>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">&#x1F916;</div>
+        <div class="card-title">AI-Powered Assessment</div>
+        <div class="card-desc">Bedrock Agent (Claude Opus 4.6) orchestrates multi-step quality evaluation — retrieves standards from Knowledge Base, fetches images from S3, scores across 6 dimensions, and routes uncertain decisions to human review.</div>
+        <span class="card-badge badge-purple">Bedrock Agent</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">&#x1F9E0;</div>
+        <div class="card-title">RAG Knowledge Base</div>
+        <div class="card-desc">OpenSearch Serverless vector store indexes quality rubrics, 14 comprehensively-labeled samples with 7-layer annotations, and feedback from human reviews. The agent retrieves relevant context for each assessment.</div>
+        <span class="card-badge badge-green">Bedrock KB + AOSS</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">&#x1F504;</div>
+        <div class="card-title">Continuous Learning Loop</div>
+        <div class="card-desc">Human review decisions trigger DynamoDB Streams which automatically enrich the Knowledge Base with feedback documents and reindex — the agent improves with every review without retraining.</div>
+        <span class="card-badge badge-orange">DynamoDB Streams</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">&#x1F4CA;</div>
+        <div class="card-title">State-Based Review</div>
+        <div class="card-desc">Decisions move through states: MANUAL_REVIEW &rarr; APPROVED/REJECTED. The Review Dashboard UI provides Approve/Reject buttons with undo capability. No queue polling — pure state transitions.</div>
+        <span class="card-badge badge-blue">Review Dashboard</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">&#x1F4DD;</div>
+        <div class="card-title">Immutable Audit Trail</div>
+        <div class="card-desc">Every action is logged to a separate DynamoDB table — image submission, agent evaluation, human review, KB updates. Append-only; never modified or deleted. Full compliance traceability.</div>
+        <span class="card-badge badge-red">Append-Only Log</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">&#x2328;&#xFE0F;</div>
+        <div class="card-title">MCP + REST API</div>
+        <div class="card-desc">Dual interface: REST API (API Gateway) for production systems, and an MCP Server for Claude Code terminal usage. Both invoke the same Bedrock Agent backend. API key authentication with rate limiting.</div>
+        <span class="card-badge badge-cyan">Dual Interface</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Technology Stack</h2>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-title">Infrastructure</div>
+        <div class="card-desc">AWS CDK (TypeScript) — declarative IaC for all resources. 4 stacks: Storage, Agent, API, Bedrock.</div>
+        <span class="card-badge badge-cyan">CDK TypeScript</span>
+      </div>
+      <div class="card">
+        <div class="card-title">Service Code</div>
+        <div class="card-desc">Java 21 with Maven. 5 Lambda handlers: ActionGroup, AgentInvoker, Feedback, ReviewDashboard, StreamEnrichment.</div>
+        <span class="card-badge badge-orange">Java 21</span>
+      </div>
+      <div class="card">
+        <div class="card-title">MCP Server</div>
+        <div class="card-desc">TypeScript/Node.js using @modelcontextprotocol/sdk. 4 tools: evaluate_shirt_quality, submit_human_feedback, list_pending_reviews, get_audit_trail.</div>
+        <span class="card-badge badge-blue">TypeScript</span>
+      </div>
+      <div class="card">
+        <div class="card-title">Frontend</div>
+        <div class="card-desc">Two web UIs: Architecture visualization (this page) and Review Dashboard for human reviewers. Both self-contained HTML — no build step.</div>
+        <span class="card-badge badge-green">Vanilla HTML/JS</span>
+      </div>
+    </div>
+  </section>
+</div>
+</div>
+
+<!-- ===== ARCHITECTURE PAGE ===== -->
+<div class="page" id="page-architecture">
+<div class="page-content">
+  <section>
+    <h2>AWS Architecture</h2>
+    <p class="section-desc">The system uses 14 AWS services coordinated through event-driven patterns. Infrastructure is defined in CDK TypeScript with separate stacks to avoid circular dependencies.</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">&#x1F4E6;</div>
+        <div class="card-title">S3: Source Bucket</div>
+        <div class="card-desc">Quality team uploads rubrics (.md), labeled samples (.json), and reference images here. EventBridge-enabled for automatic ingestion triggering.</div>
+        <span class="card-badge badge-cyan">shirt-quality-standards-{account}</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">&#x1F4C1;</div>
+        <div class="card-title">S3: KB Data Bucket</div>
+        <div class="card-desc">Processed markdown documents that Bedrock KB indexes. Contains rubrics, labeled samples (converted from JSON), and feedback examples from human reviews.</div>
+        <span class="card-badge badge-green">shirt-quality-kb-data-{account}</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">&#x1F4F7;</div>
+        <div class="card-title">S3: Production Images</div>
+        <div class="card-desc">Incoming t-shirt images for quality evaluation. The agent fetches images from here during assessment. 90-day lifecycle on evaluated/ prefix.</div>
+        <span class="card-badge badge-pink">shirt-production-images-{account}</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">&#x1F9E0;</div>
+        <div class="card-title">Bedrock Knowledge Base</div>
+        <div class="card-desc">Vector store backed by OpenSearch Serverless (AOSS). Amazon Titan Embed v2 for embeddings. Chunking strategy: fixed 512 tokens with 50-token overlap.</div>
+        <span class="card-badge badge-green">ID: YOUR_KB_ID</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">&#x1F916;</div>
+        <div class="card-title">Bedrock Agent</div>
+        <div class="card-desc">Claude Opus 4.6 inference profile. Orchestrates the full assessment: retrieves KB context, calls action group tools (fetchImage, storeDecision, routeToReview), produces structured verdicts.</div>
+        <span class="card-badge badge-purple">ID: YOUR_AGENT_ID / Alias: YOUR_AGENT_ALIAS_ID</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">&#x26A1;</div>
+        <div class="card-title">EventBridge</div>
+        <div class="card-desc">Routes S3 ObjectCreated events from source bucket to the Ingestion Lambda. Avoids CDK cross-stack dependency cycles that S3 event notifications would create.</div>
+        <span class="card-badge badge-orange">Event-Driven Trigger</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">&#x1F4CA;</div>
+        <div class="card-title">DynamoDB: Decisions</div>
+        <div class="card-desc">Stores every quality decision. Partition key: decision_id. GSIs on image_uri and human_reviewed. DynamoDB Streams enabled (NEW_AND_OLD_IMAGES) for event-driven KB enrichment.</div>
+        <span class="card-badge badge-red">shirt-quality-decisions + Streams</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">&#x1F4DD;</div>
+        <div class="card-title">DynamoDB: Audit Trail</div>
+        <div class="card-desc">Immutable event log. PK: image_uri, SK: timestamp. GSIs on decision_id and event_type. Append-only — no updates or deletes ever. Full compliance traceability.</div>
+        <span class="card-badge badge-red">shirt-quality-audit-trail</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">&#x1F310;</div>
+        <div class="card-title">API Gateway</div>
+        <div class="card-desc">REST API with usage plans and API key auth. Endpoints: POST /evaluate, POST /feedback, GET /decisions, GET /decisions/stats, POST /decisions/review, POST /decisions/undo.</div>
+        <span class="card-badge badge-blue">YOUR_API_GW_ID.execute-api.us-west-2</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">&#x1F50D;</div>
+        <div class="card-title">OpenSearch Serverless</div>
+        <div class="card-desc">AOSS collection for vector search. 1536-dimension vectors (Titan Embed v2). Encryption, network, and data access policies configured. Index: bedrock-knowledge-base-default-index.</div>
+        <span class="card-badge badge-green">Collection: YOUR_AOSS_COLLECTION_ID</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Lambda Functions (Java 21)</h2>
+    <table class="data-table">
+      <thead><tr><th>Function</th><th>Handler</th><th>Purpose</th><th>Memory</th><th>Timeout</th></tr></thead>
+      <tbody>
+        <tr><td><strong>shirt-quality-action-group</strong></td><td>ActionGroupHandler</td><td>Bedrock Agent tools: fetchImage, storeDecision, routeToReview, getImageMetadata</td><td>1024 MB</td><td>2 min</td></tr>
+        <tr><td><strong>shirt-quality-agent-invoker</strong></td><td>AgentInvokerHandler</td><td>Receives API requests, invokes Bedrock Agent with session management</td><td>512 MB</td><td>3 min</td></tr>
+        <tr><td><strong>shirt-quality-feedback</strong></td><td>FeedbackHandler</td><td>Legacy feedback processor (creates KB examples inline)</td><td>512 MB</td><td>30 sec</td></tr>
+        <tr><td><strong>shirt-quality-review-dashboard</strong></td><td>ReviewDashboardHandler</td><td>Review UI API: list/filter decisions, submit reviews, undo actions</td><td>512 MB</td><td>30 sec</td></tr>
+        <tr><td><strong>shirt-quality-stream-enrichment</strong></td><td>StreamEnrichmentHandler</td><td>DynamoDB Streams consumer: creates KB feedback docs + triggers reindex</td><td>512 MB</td><td>60 sec</td></tr>
+        <tr><td><strong>shirt-quality-ingestion</strong></td><td>IngestionHandler</td><td>Processes source uploads: converts to markdown, describes images via Vision</td><td>1024 MB</td><td>5 min</td></tr>
+      </tbody>
+    </table>
+  </section>
+</div>
+</div>
+
+<!-- ===== FLOWS PAGE ===== -->
+<div class="page" id="page-flows">
+<div class="page-content">
+  <section>
+    <h2>Data Flows</h2>
+    <p class="section-desc">Three primary data flows drive the system. Each flow is event-driven — no polling, no scheduled jobs. State changes propagate automatically through the architecture.</p>
+  </section>
+
+  <div class="flow-section">
+    <div class="flow-title"><div class="flow-dot" style="background:var(--cyan)"></div><h3>1. Ingestion Flow</h3></div>
+    <p class="section-desc">Quality team uploads training data. Documents are processed, normalized, and vectorized into the Knowledge Base for RAG retrieval.</p>
+    <div class="flow-steps">
+      <div class="flow-step"><div class="flow-step-icon" style="background:rgba(6,182,212,0.1);border:1px solid var(--cyan)">&#x1F4E4;</div><div class="flow-step-label">Upload to S3</div><div class="flow-step-sub">Rubrics, Samples, Images</div><span class="flow-arrow">&rarr;</span></div>
+      <div class="flow-step"><div class="flow-step-icon" style="background:rgba(245,158,11,0.1);border:1px solid var(--orange)">&#x26A1;</div><div class="flow-step-label">EventBridge</div><div class="flow-step-sub">ObjectCreated Event</div><span class="flow-arrow">&rarr;</span></div>
+      <div class="flow-step"><div class="flow-step-icon" style="background:rgba(6,182,212,0.1);border:1px solid var(--cyan)">&#x2699;&#xFE0F;</div><div class="flow-step-label">Ingestion Lambda</div><div class="flow-step-sub">Transform & Normalize</div><span class="flow-arrow">&rarr;</span></div>
+      <div class="flow-step"><div class="flow-step-icon" style="background:rgba(16,185,129,0.1);border:1px solid var(--green)">&#x1F4C1;</div><div class="flow-step-label">KB Bucket</div><div class="flow-step-sub">Processed Markdown</div><span class="flow-arrow">&rarr;</span></div>
+      <div class="flow-step"><div class="flow-step-icon" style="background:rgba(16,185,129,0.1);border:1px solid var(--green)">&#x1F9E0;</div><div class="flow-step-label">Knowledge Base</div><div class="flow-step-sub">Vectorize + Index</div></div>
+    </div>
+  </div>
+
+  <div class="flow-section">
+    <div class="flow-title"><div class="flow-dot" style="background:var(--purple)"></div><h3>2. Evaluation Flow</h3></div>
+    <p class="section-desc">External systems request quality assessments. The Bedrock Agent retrieves context, analyzes images, produces structured verdicts with confidence scores, and stores decisions.</p>
+    <div class="flow-steps">
+      <div class="flow-step"><div class="flow-step-icon" style="background:rgba(59,130,246,0.1);border:1px solid var(--blue)">&#x1F310;</div><div class="flow-step-label">API / MCP</div><div class="flow-step-sub">POST /evaluate</div><span class="flow-arrow">&rarr;</span></div>
+      <div class="flow-step"><div class="flow-step-icon" style="background:rgba(139,92,246,0.1);border:1px solid var(--purple)">&#x1F680;</div><div class="flow-step-label">Agent Invoker</div><div class="flow-step-sub">Session Management</div><span class="flow-arrow">&rarr;</span></div>
+      <div class="flow-step"><div class="flow-step-icon" style="background:rgba(139,92,246,0.1);border:1px solid var(--purple)">&#x1F916;</div><div class="flow-step-label">Bedrock Agent</div><div class="flow-step-sub">Opus 4.6 + RAG + Tools</div><span class="flow-arrow">&rarr;</span></div>
+      <div class="flow-step"><div class="flow-step-icon" style="background:rgba(245,158,11,0.1);border:1px solid var(--orange)">&#x1F528;</div><div class="flow-step-label">Action Group</div><div class="flow-step-sub">Fetch, Store, Route</div><span class="flow-arrow">&rarr;</span></div>
+      <div class="flow-step"><div class="flow-step-icon" style="background:rgba(239,68,68,0.1);border:1px solid var(--red)">&#x1F4CA;</div><div class="flow-step-label">DynamoDB</div><div class="flow-step-sub">MANUAL_REVIEW state</div></div>
+    </div>
+  </div>
+
+  <div class="flow-section">
+    <div class="flow-title"><div class="flow-dot" style="background:var(--orange)"></div><h3>3. Human Review &amp; Learning Loop</h3></div>
+    <p class="section-desc">Reviewers approve/reject decisions in the Dashboard UI. State changes trigger DynamoDB Streams, which fire the enrichment Lambda to write KB feedback documents and reindex the knowledge base.</p>
+    <div class="flow-steps">
+      <div class="flow-step"><div class="flow-step-icon" style="background:rgba(245,158,11,0.1);border:1px solid var(--orange)">&#x1F9D1;&#x200D;&#x1F4BC;</div><div class="flow-step-label">Reviewer</div><div class="flow-step-sub">Approve / Reject</div><span class="flow-arrow">&rarr;</span></div>
+      <div class="flow-step"><div class="flow-step-icon" style="background:rgba(59,130,246,0.1);border:1px solid var(--blue)">&#x1F4BB;</div><div class="flow-step-label">Dashboard API</div><div class="flow-step-sub">State Transition</div><span class="flow-arrow">&rarr;</span></div>
+      <div class="flow-step"><div class="flow-step-icon" style="background:rgba(239,68,68,0.1);border:1px solid var(--red)">&#x1F4CA;</div><div class="flow-step-label">DynamoDB</div><div class="flow-step-sub">Stream Event Fires</div><span class="flow-arrow">&rarr;</span></div>
+      <div class="flow-step"><div class="flow-step-icon" style="background:rgba(245,158,11,0.1);border:1px solid var(--orange)">&#x1F504;</div><div class="flow-step-label">Stream Lambda</div><div class="flow-step-sub">Create KB Doc</div><span class="flow-arrow">&rarr;</span></div>
+      <div class="flow-step"><div class="flow-step-icon" style="background:rgba(16,185,129,0.1);border:1px solid var(--green)">&#x1F9E0;</div><div class="flow-step-label">KB Reindex</div><div class="flow-step-sub">Agent Improves</div></div>
+    </div>
+  </div>
+
+  <section>
+    <h2>State Machine</h2>
+    <p class="section-desc">Decisions follow a simple state machine. The review_status field in DynamoDB drives the UI and the stream-based enrichment.</p>
+    <div class="code-block"><span class="cm">// Decision States</span>
+<span class="kw">MANUAL_REVIEW</span> &rarr; <span class="str">APPROVED</span>  (reviewer confirms agent verdict)
+<span class="kw">MANUAL_REVIEW</span> &rarr; <span class="str">REJECTED</span>  (reviewer overrides agent verdict)
+<span class="str">APPROVED</span>      &rarr; <span class="kw">MANUAL_REVIEW</span>  (undo)
+<span class="str">REJECTED</span>      &rarr; <span class="kw">MANUAL_REVIEW</span>  (undo)
+
+<span class="cm">// Routing Rules (who goes to MANUAL_REVIEW)</span>
+confidence &lt; <span class="num">70</span>%  &rarr; always routed
+confidence <span class="num">70</span>-<span class="num">90</span>% &rarr; <span class="num">20</span>% random sample
+confidence &gt; <span class="num">90</span>%  &rarr; <span class="num">5</span>% spot-check</div>
+  </section>
+</div>
+</div>
+
+<!-- ===== KNOWLEDGE BASE PAGE ===== -->
+<div class="page" id="page-kb">
+<div class="page-content">
+  <section>
+    <h2>Knowledge Base Architecture</h2>
+    <p class="section-desc">The agent's quality expertise comes from a vector-indexed Knowledge Base containing rubrics, labeled samples, and human feedback. 31 documents are currently indexed across 3 categories.</p>
+    <div class="stats-row">
+      <div class="stat-item"><div class="stat-number" style="color:var(--green)">31</div><div class="stat-label">Total Documents</div></div>
+      <div class="stat-item"><div class="stat-number" style="color:var(--cyan)">5</div><div class="stat-label">PASS Samples</div></div>
+      <div class="stat-item"><div class="stat-number" style="color:var(--orange)">3</div><div class="stat-label">CONDITIONAL Samples</div></div>
+      <div class="stat-item"><div class="stat-number" style="color:var(--red)">6</div><div class="stat-label">FAIL Samples</div></div>
+      <div class="stat-item"><div class="stat-number" style="color:var(--purple)">6</div><div class="stat-label">Quality Rubrics</div></div>
+      <div class="stat-item"><div class="stat-number" style="color:var(--blue)">6</div><div class="stat-label">Feedback Examples</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What Actually Lives in the Vector DB</h2>
+    <p class="section-desc">The most common point of confusion: images do not live in the Knowledge Base. The vector database stores text embeddings only. Images inform the system at two distinct points, but they never enter the index.</p>
+    <div class="card-grid" style="grid-template-columns: 1fr 1fr;">
+      <div class="card" style="border-left: 3px solid var(--cyan)">
+        <div class="card-badge" style="background:rgba(6,182,212,0.15);color:var(--cyan)">BUILD TIME</div>
+        <div class="card-title" style="margin-top:10px">Creating Training Data</div>
+        <div class="card-desc">
+          A reviewer looks at a real shirt image and writes a JSON file capturing what they see and how to judge it: verdict, dimension scores, defect taxonomy, root cause, reviewer notes. The image's role is to produce that JSON.
+          <br><br>
+          The Ingestion Lambda converts the JSON to markdown, Bedrock embeds the markdown via Titan v2, and the (text, embedding[1024], metadata) row is stored in OpenSearch Serverless. The original PNG stays in the source bucket as a reference but is never embedded.
+          <br><br>
+          <strong>Fallback path:</strong> if you upload a raw image with no JSON, Claude Vision generates a description first. Either way, what enters the index is text.
+        </div>
+      </div>
+      <div class="card" style="border-left: 3px solid var(--purple)">
+        <div class="card-badge" style="background:rgba(139,92,246,0.15);color:var(--purple)">INFERENCE TIME</div>
+        <div class="card-title" style="margin-top:10px">Evaluating a New Shirt</div>
+        <div class="card-desc">
+          A production image is the input. The Bedrock Agent calls fetchImage to load the PNG bytes, and Claude Opus 4.6 (multimodal) sees the image directly in the prompt.
+          <br><br>
+          The agent forms its own textual impression ("faded screen-print with rough edges and visible bleed"), then issues a Retrieve call against the KB. Bedrock embeds the query, runs cosine similarity in AOSS, and returns the most semantically similar labeled examples.
+          <br><br>
+          The agent reasons over the image + retrieved examples + rubric chunks and produces a verdict. The image was used for vision, never for retrieval.
+        </div>
+      </div>
+    </div>
+    <div class="code-block" style="margin-top: 20px">
+<span class="cm">// What's in OpenSearch Serverless ('shirt-quality-index')</span>
+{
+  <span class="kw">text</span>:      <span class="str">"# Quality Assessment Example: FAIL-103\n## Verdict: FAIL (Score: 38/100)..."</span>,
+  <span class="kw">embedding</span>: [<span class="num">0.0234</span>, <span class="num">-0.1893</span>, <span class="num">0.4521</span>, ... <span class="num">1024</span> dims],
+  <span class="kw">metadata</span>: {
+    <span class="kw">source</span>:     <span class="str">"s3://shirt-quality-kb-data/examples/FAIL-103.md"</span>,
+    <span class="kw">chunk_id</span>:   <span class="num">0</span>,
+    <span class="kw">ingested</span>:   <span class="str">"2026-05-15T14:22:08Z"</span>
+  }
+}
+
+<span class="cm">// There is no image bytes column. There is no image embedding.</span>
+<span class="cm">// The text describes the image richly enough to proxy for it.</span></div>
+  </section>
+
+  <section>
+    <h2>Adding More Training Data</h2>
+    <p class="section-desc">Three ways to drop new data into the system. Everything is event-driven — once a file lands in the source bucket, EventBridge fires the Ingestion Lambda and the KB reindexes itself.</p>
+
+    <div class="card-grid" style="grid-template-columns: 1fr; gap: 20px">
+
+      <div class="card" style="border-left: 3px solid var(--green)">
+        <div class="card-title">Option A &mdash; JSON labeled sample (recommended)</div>
+        <div class="card-desc" style="margin-bottom: 12px">Best path. You looked at an image, decided the verdict, and want the agent to learn from your judgment. Write a JSON file with the 7-layer annotation schema and drop it in the source bucket.</div>
+        <div class="code-block">
+<span class="cm"># 1. Author the labeled sample (or copy one of the 14 existing samples as a template)</span>
+$ cp knowledge-base/labeled-samples-v2/FAIL-103.json /tmp/FAIL-107.json
+<span class="cm"># edit verdict, scores, dimensions, description, reviewer_notes...</span>
+
+<span class="cm"># 2. Upload to source bucket — EventBridge does the rest</span>
+$ aws s3 cp /tmp/FAIL-107.json \
+    s3://shirt-quality-standards-123456789012/labeled-samples/FAIL-107.json
+
+<span class="cm"># 3. Behind the scenes:</span>
+<span class="cm">#    EventBridge fires "Object Created" → IngestionHandler Lambda invokes</span>
+<span class="cm">#    → convertSampleToMarkdown produces examples/FAIL-107.md</span>
+<span class="cm">#    → writes to KB bucket</span>
+<span class="cm">#    → (manual or scheduled) StartIngestionJob → Titan embeds → AOSS indexed</span>
+
+<span class="cm"># 4. Trigger KB reindex (or wait for the next scheduled sync)</span>
+$ aws bedrock-agent start-ingestion-job \
+    --knowledge-base-id YOUR_KB_ID \
+    --data-source-id YOUR_DATA_SOURCE_ID</div>
+      </div>
+
+      <div class="card" style="border-left: 3px solid var(--orange)">
+        <div class="card-title">Option B &mdash; Raw image, let Vision describe it</div>
+        <div class="card-desc" style="margin-bottom: 12px">You have a shirt image but haven't labeled it. Drop the PNG and Claude Vision will write a description. Useful for bulk-onboarding reference images, but the description quality is bounded by what Vision can articulate &mdash; no verdict, no rubric scores attached.</div>
+        <div class="code-block">
+<span class="cm"># Upload the raw image</span>
+$ aws s3 cp ./new-reference.png \
+    s3://shirt-quality-standards-123456789012/labeled-samples/new-reference.png
+
+<span class="cm"># IngestionHandler routes to processImage():</span>
+<span class="cm">#   - base64-encodes the PNG</span>
+<span class="cm">#   - calls Claude Vision via Bedrock InvokeModel</span>
+<span class="cm">#   - writes image-descriptions/new-reference.png.md to KB bucket</span>
+
+<span class="cm"># Caveat: this gives the KB a description, not a labeled assessment.</span>
+<span class="cm"># For real training value, pair this with Option A or rely on the</span>
+<span class="cm"># human-review feedback loop to attach verdicts later.</span></div>
+      </div>
+
+      <div class="card" style="border-left: 3px solid var(--purple)">
+        <div class="card-title">Option C &mdash; Rubric or policy document</div>
+        <div class="card-desc" style="margin-bottom: 12px">When the quality standards themselves change (new technique, new threshold, new override rule), write markdown and upload to the rubric/ prefix. IngestionHandler copies it straight through &mdash; markdown is already KB-native.</div>
+        <div class="code-block">
+$ aws s3 cp ./puff-print-rubric.md \
+    s3://shirt-quality-standards-123456789012/rubric/puff-print-rubric.md
+
+<span class="cm"># IngestionHandler routes to processRubric() → straight copy to KB bucket</span>
+<span class="cm"># → reindex on next StartIngestionJob</span></div>
+      </div>
+
+      <div class="card" style="border-left: 3px solid var(--blue)">
+        <div class="card-title">Option D &mdash; (Implicit) Human review feedback loop</div>
+        <div class="card-desc" style="margin-bottom: 12px">You don't have to manually add training data at all. Every time a reviewer approves or rejects a decision in the Dashboard UI, the DynamoDB Stream fires the StreamEnrichmentHandler, which writes a feedback document to feedback-examples/YYYY-MM/{decision_id}.md and triggers a KB ingestion job. The agent self-improves from production use.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>7-Layer Annotation Schema</h2>
+    <p class="section-desc">Each labeled sample is annotated with 7 layers of detail, giving the agent rich context for nuanced assessments beyond simple pass/fail.</p>
+    <div class="layer-list">
+      <div class="layer-item"><div class="layer-num" style="background:rgba(139,92,246,0.15);color:var(--purple)">1</div><div class="layer-content"><h4>Verdict & Scores</h4><p>Overall verdict (PASS/CONDITIONAL/FAIL), score 0-100, confidence 0-100. The high-level outcome.</p></div></div>
+      <div class="layer-item"><div class="layer-num" style="background:rgba(59,130,246,0.15);color:var(--blue)">2</div><div class="layer-content"><h4>Per-Dimension Assessment</h4><p>6 dimensions scored independently: Print Resolution (0.25), Color Accuracy (0.25), Alignment (0.20), Color Bleeding (0.15), Contrast (0.10), Fabric Compatibility (0.05). Each has score, weight, severity, notes, measurements.</p></div></div>
+      <div class="layer-item"><div class="layer-num" style="background:rgba(6,182,212,0.15);color:var(--cyan)">3</div><div class="layer-content"><h4>Defect Taxonomy</h4><p>Named defects with category (adhesion/color/alignment/resolution/bleeding/visibility), type, severity (minor/moderate/severe/critical), measurements, acceptable thresholds, and remediation steps.</p></div></div>
+      <div class="layer-item"><div class="layer-num" style="background:rgba(16,185,129,0.15);color:var(--green)">4</div><div class="layer-content"><h4>Design Intent Classification</h4><p>Style (streetwear/vintage/badge/band/etc), technique (screen_print/dtg/sublimation/discharge), expected artifacts, color count, placement, fabric type. Critical for distinguishing intentional from unintentional.</p></div></div>
+      <div class="layer-item"><div class="layer-num" style="background:rgba(245,158,11,0.15);color:var(--orange)">5</div><div class="layer-content"><h4>Root Cause Analysis</h4><p>Primary and secondary causes (curing, ink formulation, equipment, source file, garment loading), detailed analysis, prevention measures, contributing factors.</p></div></div>
+      <div class="layer-item"><div class="layer-num" style="background:rgba(239,68,68,0.15);color:var(--red)">6</div><div class="layer-content"><h4>Spatial Annotations</h4><p>Design bounds as percentages, defect zone locations, placement offsets in mm. Enables spatial reasoning about where defects occur relative to design boundaries.</p></div></div>
+      <div class="layer-item"><div class="layer-num" style="background:rgba(236,72,153,0.15);color:var(--pink)">7</div><div class="layer-content"><h4>Comparative Context</h4><p>Similar PASS and FAIL references, edge case notes, distinguishing factors. Teaches the agent to compare new images against known examples and identify the key differentiating signals.</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Labeled Sample Index</h2>
+    <table class="data-table">
+      <thead><tr><th>ID</th><th>Description</th><th>Verdict</th><th>Score</th><th>Key Teaching Point</th></tr></thead>
+      <tbody>
+        <tr><td>PASS-101</td><td>Lucky cat cream tee (single-color screen print)</td><td style="color:var(--green)">PASS</td><td>91</td><td>Gold standard for single-color execution</td></tr>
+        <tr><td>PASS-102</td><td>Skeleton peace black crop top (white on black)</td><td style="color:var(--green)">PASS</td><td>88</td><td>Thin-line translucency is normal, not a defect</td></tr>
+        <tr><td>PASS-103</td><td>Badge logo black tee (two-color small)</td><td style="color:var(--green)">PASS</td><td>85</td><td>Scale-relative assessment — different thresholds for small designs</td></tr>
+        <tr><td>PASS-104</td><td>Streetwear bold white tee (multi-color DTG)</td><td style="color:var(--green)">PASS</td><td>93</td><td>Gold standard for complex multi-color DTG</td></tr>
+        <tr><td>PASS-105</td><td>Band tee vivid black (discharge print)</td><td style="color:var(--green)">PASS</td><td>90</td><td>Discharge cream base tone is normal, not color inaccuracy</td></tr>
+        <tr><td>COND-101</td><td>Flame text pink tee (gradient + feathering)</td><td style="color:var(--orange)">COND</td><td>68</td><td>Ambiguous intent: is edge glow intentional or ink migration?</td></tr>
+        <tr><td>COND-102</td><td>Vintage wash grey tee (distressed style)</td><td style="color:var(--orange)">COND</td><td>71</td><td>Distinguishing intentional distress from real defects</td></tr>
+        <tr><td>COND-103</td><td>Sublimation polyester (pressure band)</td><td style="color:var(--orange)">COND</td><td>72</td><td>Sublimation variation thresholds — 10% is acceptable</td></tr>
+        <tr><td>FAIL-101</td><td>Cracked vintage black (adhesion failure)</td><td style="color:var(--red)">FAIL</td><td>35</td><td>Cracking + peeling = automatic FAIL (Critical Override)</td></tr>
+        <tr><td>FAIL-102</td><td>Faded washed-out white (DTG cure failure)</td><td style="color:var(--red)">FAIL</td><td>42</td><td>Uniform 58% desaturation = systemic process failure</td></tr>
+        <tr><td>FAIL-103</td><td>Misaligned multi-color navy (registration)</td><td style="color:var(--red)">FAIL</td><td>38</td><td>4mm inter-layer offset = 8x threshold exceeded</td></tr>
+        <tr><td>FAIL-104</td><td>Pixelated low-res grey (72 DPI source)</td><td style="color:var(--red)">FAIL</td><td>45</td><td>Source resolution failure — print itself is fine</td></tr>
+        <tr><td>FAIL-105</td><td>Color bleeding white (capillary wicking)</td><td style="color:var(--red)">FAIL</td><td>40</td><td>Gravity gradient = wet ink migration diagnostic signal</td></tr>
+        <tr><td>FAIL-106</td><td>Stretched distorted grey (garment loading)</td><td style="color:var(--red)">FAIL</td><td>32</td><td>20% horizontal stretch — check circles for oval distortion</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Quality Dimensions & Thresholds</h2>
+    <table class="data-table">
+      <thead><tr><th>Dimension</th><th>Weight</th><th>Excellent (90+)</th><th>Good (75-89)</th><th>Acceptable (60-74)</th><th>Fail (&lt;60)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Print Resolution</strong></td><td>0.25</td><td>280-300+ DPI</td><td>200-280 DPI</td><td>150-200 DPI</td><td>&lt;150 DPI</td></tr>
+        <tr><td><strong>Color Accuracy</strong></td><td>0.25</td><td>&Delta;E &lt; 2.0</td><td>&Delta;E 2.0-4.0</td><td>&Delta;E 4.0-7.0</td><td>&Delta;E &gt; 7.0</td></tr>
+        <tr><td><strong>Alignment</strong></td><td>0.20</td><td>&lt;1mm, 0&deg;</td><td>1-3mm, &lt;0.5&deg;</td><td>3-5mm, 0.5-1&deg;</td><td>&gt;5mm or &gt;1&deg;</td></tr>
+        <tr><td><strong>Color Bleeding</strong></td><td>0.15</td><td>&lt;0.2mm</td><td>0.2-0.5mm</td><td>0.5-1.0mm</td><td>&gt;1.0mm</td></tr>
+        <tr><td><strong>Contrast</strong></td><td>0.10</td><td>&gt;10:1</td><td>7:1-10:1</td><td>4.5:1-7:1</td><td>&lt;4.5:1</td></tr>
+        <tr><td><strong>Fabric Compatibility</strong></td><td>0.05</td><td>Excellent adhesion</td><td>Good adhesion</td><td>Adequate</td><td>Failed adhesion</td></tr>
+      </tbody>
+    </table>
+  </section>
+</div>
+</div>
+
+<!-- ===== REVIEW PAGE ===== -->
+<div class="page" id="page-review">
+<div class="page-content">
+  <section>
+    <h2>Human Review System</h2>
+    <p class="section-desc">The review system uses a state-based model instead of a traditional queue. Decisions with review_status = MANUAL_REVIEW are pending human judgment. The Review Dashboard UI provides the reviewer interface.</p>
+  </section>
+
+  <section>
+    <h2>Review Dashboard</h2>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">&#x1F4CB;</div>
+        <div class="card-title">Pending Tab</div>
+        <div class="card-desc">Shows all decisions in MANUAL_REVIEW state. Each card displays: agent verdict (PASS/FAIL/CONDITIONAL), score, confidence bar, image URI, agent reasoning, and Approve/Reject buttons.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">&#x2705;</div>
+        <div class="card-title">Approved Tab</div>
+        <div class="card-desc">Decisions where the human confirmed the agent was correct. Shows reviewer name, date, notes. Each has an Undo button to revert back to pending if needed.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">&#x274C;</div>
+        <div class="card-title">Rejected Tab</div>
+        <div class="card-desc">Decisions where the human overrode the agent. These are the most valuable for learning — the KB enrichment document captures WHY the agent was wrong to improve future assessments.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>DynamoDB Streams &rarr; KB Enrichment Pipeline</h2>
+    <p class="section-desc">When a reviewer submits a decision, the DynamoDB Streams event fires automatically — no polling, no scheduled jobs.</p>
+    <div class="code-block"><span class="cm">// Pipeline triggered by DynamoDB Stream (MODIFY events only)</span>
+
+<span class="fn">1. Reviewer clicks Approve/Reject in Dashboard UI</span>
+   &darr;
+<span class="fn">2. ReviewDashboardHandler updates DynamoDB</span>
+   review_status: <span class="kw">MANUAL_REVIEW</span> &rarr; <span class="str">APPROVED</span> or <span class="str">REJECTED</span>
+   &darr;
+<span class="fn">3. DynamoDB Stream captures the MODIFY event</span>
+   NewImage + OldImage (full before/after state)
+   &darr;
+<span class="fn">4. StreamEnrichmentHandler Lambda fires automatically</span>
+   - Detects status transition (old != new)
+   - Checks if it's a review action (APPROVED/REJECTED)
+   &darr;
+<span class="fn">5. Creates KB feedback document in S3</span>
+   s3://shirt-quality-kb-data-{account}/feedback-examples/2026-05/{decision_id}.md
+   - If agent was overridden: "AGENT CORRECTION" with learning points
+   - If agent was confirmed: "Agent Confirmed Correct" reinforcement
+   &darr;
+<span class="fn">6. Triggers Bedrock KB reindexing</span>
+   startIngestionJob(knowledgeBaseId, dataSourceId)
+   - New document vectorized and indexed
+   - Agent immediately benefits from the feedback on next evaluation</div>
+  </section>
+
+  <section>
+    <h2>Feedback Document Format</h2>
+    <p class="section-desc">When a reviewer rejects (overrides) an agent decision, the enrichment document is structured to maximally teach the agent:</p>
+    <div class="code-block"><span class="cm"># Human-Reviewed Quality Assessment</span>
+
+<span class="cm">## Image</span>
+s3://shirt-production-images-{account}/batch-52/shirt-4498.png
+
+<span class="cm">## Final Verdict: FAIL (Human Score: 35/100)</span>
+
+<span class="cm">## AGENT CORRECTION — Human Overrode Agent</span>
+
+| Aspect    | Agent | Human |
+|-----------|-------|-------|
+| Verdict   | PASS  | FAIL  |
+| Score     | 78    | 35    |
+| Confidence| 72%   | —     |
+
+<span class="cm">### Why the Agent Was Wrong</span>
+The agent missed the cracking in the lower-left quadrant. While the overall
+design appears acceptable from a distance, close inspection reveals ink
+adhesion failure beginning at the fold stress points...
+
+<span class="cm">### Learning Point</span>
+For images similar to this one, the correct verdict is <span class="kw">FAIL</span>.
+Always check fold stress zones for early-stage cracking even when
+the majority of the design appears intact.</div>
+  </section>
+</div>
+</div>
+
+<!-- ===== API & MCP PAGE ===== -->
+<div class="page" id="page-api">
+<div class="page-content">
+  <section>
+    <h2>REST API</h2>
+    <p class="section-desc">Production systems integrate via the REST API (API Gateway). Rate-limited at 50 req/s with API key authentication.</p>
+    <div class="code-block"><span class="cm">Base URL: https://YOUR_API_GW_ID.execute-api.us-west-2.amazonaws.com/v1</span>
+
+<span class="kw">POST</span> <span class="str">/evaluate</span>          <span class="cm">// Submit image for quality assessment (requires API key)</span>
+  Body: { "image_uri": "s3://bucket/image.png" }
+  Response: { "decision_id": "uuid", "verdict": "PASS", "score": 91, ... }
+
+<span class="kw">GET</span>  <span class="str">/decisions</span>          <span class="cm">// List decisions (filterable)</span>
+  Query: ?status=MANUAL_REVIEW|APPROVED|REJECTED|ALL&limit=50
+  Response: { "decisions": [...], "count": 6, "status_filter": "..." }
+
+<span class="kw">GET</span>  <span class="str">/decisions/stats</span>    <span class="cm">// Dashboard statistics</span>
+  Response: { "pending": 1, "approved": 3, "rejected": 2, "total": 6 }
+
+<span class="kw">POST</span> <span class="str">/decisions/review</span>   <span class="cm">// Submit human review</span>
+  Body: { "decision_id": "uuid", "action": "APPROVED|REJECTED",
+          "reviewer_name": "...", "notes": "...", "human_score": 85 }
+  Response: { "new_status": "APPROVED", "agent_overridden": false, ... }
+
+<span class="kw">POST</span> <span class="str">/decisions/undo</span>     <span class="cm">// Revert decision to pending</span>
+  Body: { "decision_id": "uuid" }
+  Response: { "new_status": "MANUAL_REVIEW", "undone_from": "APPROVED" }</div>
+  </section>
+
+  <section>
+    <h2>MCP Server (Claude Code Integration)</h2>
+    <p class="section-desc">The MCP server exposes 4 tools to Claude Code, enabling quality assessment directly from the terminal during development workflows.</p>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-title">evaluate_shirt_quality</div>
+        <div class="card-desc">Pass an S3 URI and receive a structured quality assessment. Invokes the full Bedrock Agent pipeline. Returns verdict, score, confidence, issues, and reasoning.</div>
+        <div class="code-block" style="margin-top:12px;font-size:11px">Input:  { s3_uri: "s3://bucket/image.png" }
+Output: PASS/FAIL verdict with full reasoning</div>
+      </div>
+      <div class="card">
+        <div class="card-title">submit_human_feedback</div>
+        <div class="card-desc">Submit a human reviewer's judgment on an agent decision. Updates the decision, logs to audit trail, and triggers the KB enrichment pipeline.</div>
+        <div class="code-block" style="margin-top:12px;font-size:11px">Input:  { decision_id, human_verdict, human_score,
+         human_notes, reviewer_name }
+Output: Updated decision + KB sync status</div>
+      </div>
+      <div class="card">
+        <div class="card-title">list_pending_reviews</div>
+        <div class="card-desc">List quality decisions that are pending human review. Queries DynamoDB for decisions with human_reviewed = false.</div>
+        <div class="code-block" style="margin-top:12px;font-size:11px">Input:  { limit: 10 }
+Output: Array of pending decision objects</div>
+      </div>
+      <div class="card">
+        <div class="card-title">get_audit_trail</div>
+        <div class="card-desc">Get the complete audit trail of all actions taken on an image — from submission through evaluation, review, and KB updates.</div>
+        <div class="code-block" style="margin-top:12px;font-size:11px">Input:  { image_uri: "s3://..." }
+Output: Chronological event log</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>MCP Server Configuration</h2>
+    <div class="code-block"><span class="cm">// Add to ~/.claude/settings.json or project .claude/settings.local.json</span>
+{
+  <span class="str">"mcpServers"</span>: {
+    <span class="str">"shirt-quality"</span>: {
+      <span class="str">"command"</span>: <span class="str">"npx"</span>,
+      <span class="str">"args"</span>: [<span class="str">"tsx"</span>, <span class="str">"/path/to/shirt-quality-agent/mcp-server/src/index.ts"</span>],
+      <span class="str">"env"</span>: {
+        <span class="str">"SHIRT_QUALITY_AGENT_ID"</span>: <span class="str">"YOUR_AGENT_ID"</span>,
+        <span class="str">"SHIRT_QUALITY_AGENT_ALIAS_ID"</span>: <span class="str">"YOUR_AGENT_ALIAS_ID"</span>,
+        <span class="str">"AWS_REGION"</span>: <span class="str">"us-west-2"</span>
+      }
+    }
+  }
+}</div>
+  </section>
+
+  <section>
+    <h2>Example: Full Evaluation Response</h2>
+    <div class="code-block"><span class="cm">// Agent response for PASS-104 (streetwear bold white tee)</span>
+{
+  <span class="str">"decision_id"</span>: <span class="str">"562ae08d-4786-4a40-b77d-d0a6cc15aa47"</span>,
+  <span class="str">"image_uri"</span>: <span class="str">"s3://shirt-quality-standards-.../PASS-104-streetwear-bold-white.jpg"</span>,
+  <span class="str">"agent_response"</span>: <span class="str">"PASS verdict with score 93/100 and 95% confidence.
+    White oversized crew-neck with large multi-color streetwear DTG print.
+    Print Resolution: 95/100 (source DPI 300, above 200 threshold)
+    Color Accuracy: 93/100 (Delta-E below 2.0)
+    Alignment: 92/100 (centered within 3mm tolerance)
+    Color Bleeding: 90/100 (crisp boundaries within 0.3mm)
+    Contrast: 95/100 (14:1 ratio, far above 3:1 threshold)
+    Fabric Compatibility: 90/100 (excellent adhesion)
+    Gold standard reference for complex multi-color DTG work."</span>
+}</div>
+  </section>
+</div>
+</div>
+
+<script>
+document.querySelectorAll('.nav-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('page-' + tab.dataset.page).classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

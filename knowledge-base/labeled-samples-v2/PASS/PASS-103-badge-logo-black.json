@@ -1,0 +1,113 @@
+{
+  "sample_id": "PASS-103",
+  "image_ref": "s3://shirt-quality-standards-123456789012/labeled-samples/images/PASS-103-badge-logo-black.jpg",
+  "has_real_image": true,
+
+  "verdict": "PASS",
+  "score": 85,
+  "confidence": 88,
+
+  "description": "Black cotton crew-neck t-shirt with small left-chest badge/crest logo. Design features a shield-shaped emblem with internal line art and small text beneath. Two-color print (gold/yellow and white) on black fabric. Compact placement typical of brand-mark positioning.",
+
+  "design_metadata": {
+    "style": "badge_emblem",
+    "technique": "screen_print",
+    "color_count": 2,
+    "ink_colors": ["gold_yellow", "white"],
+    "design_type": "logo_badge",
+    "placement": "left_chest",
+    "design_coverage_percent": 8,
+    "expected_artifacts": [],
+    "source_resolution_dpi": 300,
+    "fabric_color": "black",
+    "fabric_type": "cotton_jersey"
+  },
+
+  "dimensions": {
+    "print_resolution": {
+      "score": 84,
+      "weight": 0.25,
+      "severity": "none",
+      "notes": "Badge detail is crisp at this scale. The shield outline has clean corners without rounding artifacts. Internal line work within the crest is legible. Small text below the badge is at the minimum legible size but still readable on close inspection.",
+      "measurements": {
+        "estimated_dpi": 300,
+        "fine_line_width_mm": 0.4,
+        "smallest_text_height_mm": 2.5
+      }
+    },
+    "color_accuracy": {
+      "score": 86,
+      "weight": 0.25,
+      "severity": "none",
+      "notes": "Gold/yellow ink is vibrant and opaque on the black substrate. White elements maintain good opacity. The two colors are cleanly separated with no overlap or registration issues. Color density is consistent throughout the small print area.",
+      "measurements": {
+        "delta_e": 2.8,
+        "ink_density_variance": "low",
+        "registration_offset_mm": 0.2
+      }
+    },
+    "alignment": {
+      "score": 88,
+      "weight": 0.20,
+      "severity": "none",
+      "notes": "Badge is positioned at standard left-chest placement — approximately 8cm from center, 15cm below the collar seam. The emblem is level (no rotation). Consistent with industry standard brand-mark positioning.",
+      "measurements": {
+        "horizontal_offset_mm": 0,
+        "vertical_offset_mm": 0,
+        "rotation_degrees": 0
+      }
+    },
+    "color_bleeding": {
+      "score": 85,
+      "weight": 0.15,
+      "severity": "none",
+      "notes": "Edges are clean for the compact design size. The shield outline boundaries are sharp against the black fabric. No feathering between the gold and white color zones. At this small scale, edge quality is critical and well-maintained.",
+      "measurements": {
+        "max_bleed_mm": 0.2,
+        "affected_area_percent": 0
+      }
+    },
+    "contrast": {
+      "score": 90,
+      "weight": 0.10,
+      "severity": "none",
+      "notes": "Gold/yellow on black provides strong contrast. The badge reads clearly from normal conversational distance (1-2m). White text elements are also clearly visible against the black background.",
+      "measurements": {
+        "contrast_ratio": "11:1",
+        "readability_distance_m": 2
+      }
+    },
+    "fabric_compatibility": {
+      "score": 82,
+      "weight": 0.05,
+      "severity": "none",
+      "notes": "Small print area means less surface interaction. Ink adhesion is good with no signs of lifting or cracking. The compact size reduces stress from garment movement and washing.",
+      "measurements": {
+        "ink_adhesion": "good",
+        "fabric_distortion": "none",
+        "hand_feel": "minimal_texture"
+      }
+    }
+  },
+
+  "defects": [],
+
+  "root_cause": null,
+
+  "spatial": {
+    "design_bounds_percent": { "x": 55, "y": 18, "width": 15, "height": 15 },
+    "defect_zones": [],
+    "placement_offset_mm": { "horizontal": 0, "vertical": 0 }
+  },
+
+  "comparisons": {
+    "similar_passes": ["PASS-101"],
+    "similar_fails": ["FAIL-105"],
+    "edge_case_notes": "Small badge logos are harder to assess because defects must be proportionally smaller to matter. A 0.5mm bleed on a 60cm design is negligible but on a 5cm badge it's significant. This sample shows clean execution at small scale.",
+    "distinguishing_factor": "Key assessment: at small scale, the same absolute measurement thresholds don't apply — use percentage-of-design-area instead. This badge has clean edges relative to its size."
+  },
+
+  "human_reviewer": "Maria Chen",
+  "review_date": "2026-05-16",
+  "reviewer_notes": "Clean two-color badge execution. Small logos are tricky because the margin for error is smaller. This one passes — no registration issues between gold and white layers, text is legible, edges are clean. Good reference for brand-mark assessments."
+}

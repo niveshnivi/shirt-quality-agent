@@ -1,0 +1,161 @@
+{
+  "sample_id": "COND-102",
+  "image_ref": "s3://shirt-quality-standards-123456789012/labeled-samples/images/COND-102-vintage-wash-grey.jpg",
+  "has_real_image": false,
+
+  "verdict": "CONDITIONAL",
+  "score": 71,
+  "confidence": 65,
+
+  "description": "Heather grey cotton t-shirt with center-chest vintage-style band logo. Design uses distressed/aged printing technique with intentional cracking and fading as style choices. Three-color print (cream, burnt orange, dark brown) with worn edges and halftone dot pattern visible in gradient areas. The challenge: distinguishing intentional vintage distress from actual print defects.",
+
+  "design_metadata": {
+    "style": "vintage_distressed",
+    "technique": "screen_print_distressed",
+    "color_count": 3,
+    "ink_colors": ["cream", "burnt_orange", "dark_brown"],
+    "design_type": "vintage_logo_badge",
+    "placement": "center_chest",
+    "design_coverage_percent": 30,
+    "expected_artifacts": ["intentional_cracking", "edge_wear", "halftone_dots", "faded_areas"],
+    "source_resolution_dpi": 300,
+    "fabric_color": "heather_grey",
+    "fabric_type": "cotton_poly_blend"
+  },
+
+  "dimensions": {
+    "print_resolution": {
+      "score": 75,
+      "weight": 0.25,
+      "severity": "minor",
+      "notes": "Halftone dot pattern is visible in the cream gradient areas. This is intentional vintage aesthetic — the dots are uniform and regularly spaced, indicating design intent rather than print failure. Some softness in fine text, but consistent with the distressed style. The question is whether the softness exceeds what the distressed treatment intended.",
+      "measurements": {
+        "estimated_dpi": 150,
+        "fine_line_width_mm": 1.0,
+        "smallest_text_height_mm": 5,
+        "halftone_lpi": 45,
+        "dot_pattern": "regular_intentional"
+      }
+    },
+    "color_accuracy": {
+      "score": 68,
+      "weight": 0.25,
+      "severity": "minor",
+      "notes": "The vintage palette is inherently muted and desaturated. Cream areas show expected yellow-shift from the grey substrate bleeding through thin ink. Burnt orange is less saturated than swatch — but is this intentional aging or underinking? The design spec calls for 'weathered colors' but the degree of desaturation exceeds reference by 15-20%.",
+      "measurements": {
+        "delta_e": 6.2,
+        "ink_density_variance": "high",
+        "desaturation_from_reference_percent": 18,
+        "substrate_influence": "significant"
+      }
+    },
+    "alignment": {
+      "score": 82,
+      "weight": 0.20,
+      "severity": "none",
+      "notes": "Centered placement with minor rotation. The slight 0.5-degree rotation could be intentional (vintage sloppiness) or a platen alignment issue. Within tolerance for vintage-style garments where perfect alignment would actually look wrong.",
+      "measurements": {
+        "horizontal_offset_mm": 3,
+        "vertical_offset_mm": 2,
+        "rotation_degrees": 0.5
+      }
+    },
+    "color_bleeding": {
+      "score": 72,
+      "weight": 0.15,
+      "severity": "minor",
+      "notes": "The distressed edges are intentionally rough, making traditional bleed assessment difficult. In non-distressed areas (center of the logo), edges are clean. At the intentionally-worn edges, ink thins out gradually — this is the designed effect. However, in two spots the orange ink has migrated into the grey fabric beyond the designed wear boundary.",
+      "measurements": {
+        "max_bleed_mm": 0.8,
+        "affected_area_percent": 3,
+        "intentional_wear_area_percent": 15,
+        "unintentional_bleed_spots": 2
+      }
+    },
+    "contrast": {
+      "score": 65,
+      "weight": 0.10,
+      "severity": "minor",
+      "notes": "Vintage/distressed designs inherently have lower contrast — that's part of the aesthetic. The cream on heather grey is low contrast but the dark brown outlines provide structure. At distance (>2m) the design reads as a cohesive badge shape; fine details require closer viewing.",
+      "measurements": {
+        "contrast_ratio": "3.5:1",
+        "readability_distance_m": 1.5,
+        "contrast_note": "Intentionally low per vintage aesthetic"
+      }
+    },
+    "fabric_compatibility": {
+      "score": 70,
+      "weight": 0.05,
+      "severity": "minor",
+      "notes": "Heather grey cotton-poly blend has textured surface that shows through thin ink areas. This enhances the vintage look but makes it harder to distinguish between intentional and unintentional ink thinning. The poly content may be contributing to slightly reduced ink adhesion at the intentional crack lines.",
+      "measurements": {
+        "ink_adhesion": "moderate",
+        "fabric_distortion": "none",
+        "hand_feel": "light_crackle",
+        "substrate_texture_visible": true
+      }
+    }
+  },
+
+  "defects": [
+    {
+      "defect_id": "DEF-COND102-01",
+      "name": "excess_desaturation",
+      "category": "color",
+      "type": "color_shift",
+      "severity": "minor",
+      "location": "overall_design",
+      "description": "Colors are 15-20% more desaturated than the design reference. While vintage designs are muted by nature, this exceeds the specified level of aging.",
+      "measurements": {
+        "desaturation_percent": 18,
+        "acceptable_range_percent": "0-12",
+        "affected_colors": ["cream", "burnt_orange"]
+      },
+      "acceptable_threshold": "Up to 12% desaturation from reference is within vintage tolerance; 18% is borderline",
+      "remediation": "Increase ink volume by 10-15% or add second pass on cream/orange layers"
+    },
+    {
+      "defect_id": "DEF-COND102-02",
+      "name": "unintentional_bleed_spots",
+      "category": "bleeding",
+      "type": "ink_migration",
+      "severity": "minor",
+      "location": "lower_left_badge_border",
+      "description": "Two spots where orange ink has migrated beyond the designed wear boundary into clean fabric. Each spot is approximately 2mm diameter.",
+      "measurements": {
+        "spot_count": 2,
+        "spot_diameter_mm": 2,
+        "distance_from_design_edge_mm": 3
+      },
+      "acceptable_threshold": "Zero unintentional bleed spots outside the design boundary",
+      "remediation": "Better stencil control at lower registration points"
+    }
+  ],
+
+  "root_cause": {
+    "primary": "process_calibration",
+    "secondary": "substrate_interaction",
+    "analysis": "The excess desaturation likely results from insufficient ink volume on the first pass, compounded by the heather grey substrate absorbing more ink than solid-color fabrics. The bleed spots suggest a slight stencil gap at the lower edge during one of the color passes.",
+    "prevention": "Calibrate ink volume for heather fabrics (typically 15% more than solid colors). Inspect stencil edges before each color pass."
+  },
+
+  "spatial": {
+    "design_bounds_percent": { "x": 25, "y": 20, "width": 50, "height": 45 },
+    "defect_zones": [
+      { "zone": "bleed_spot_1", "bounds_percent": { "x": 26, "y": 55, "width": 3, "height": 3 } },
+      { "zone": "bleed_spot_2", "bounds_percent": { "x": 30, "y": 58, "width": 3, "height": 3 } }
+    ],
+    "placement_offset_mm": { "horizontal": 3, "vertical": 2 }
+  },
+
+  "comparisons": {
+    "similar_passes": ["PASS-101"],
+    "similar_fails": ["FAIL-101", "FAIL-104"],
+    "edge_case_notes": "Vintage/distressed prints are the HARDEST category for automated QA because intentional defects look identical to real defects. The key differentiator: intentional distressing is UNIFORM and PATTERNED (regular cracking, consistent edge wear). Unintentional defects are IRREGULAR and LOCALIZED (random spots, asymmetric fading).",
+    "distinguishing_factor": "The two unintentional bleed spots are identifiable because they appear OUTSIDE the design boundary where no ink should exist. Intentional distress happens WITHIN the design area. This spatial distinction is the primary signal for the agent."
+  },
+
+  "human_reviewer": "Sarah Kim",
+  "review_date": "2026-05-16",
+  "reviewer_notes": "CRITICAL TRAINING SAMPLE for vintage/distressed assessment. The agent MUST learn to distinguish: (1) Intentional cracking/wear = patterned, within design bounds, consistent with style; (2) Unintentional defects = irregular, outside bounds, inconsistent with pattern. This sample has BOTH, making it a perfect CONDITIONAL case. The desaturation is borderline — could go either way depending on batch tolerance. Route to human review."
+}

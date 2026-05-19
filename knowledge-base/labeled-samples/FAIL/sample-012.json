@@ -1,0 +1,19 @@
+{
+  "sample_id": "FAIL-012",
+  "image_ref": "s3://quality-standards-source/labeled-samples/FAIL/red-dragon-white-tee-bleeding.png",
+  "verdict": "FAIL",
+  "score": 41,
+  "description": "Red Chinese dragon design on white t-shirt. Intricate dragon with flowing mane and clouds. SEVERE COLOR BLEEDING — red ink has bled 1.5-2mm beyond design boundaries into the white fabric, creating a pink halo around the entire dragon.",
+  "assessment": {
+    "color_accuracy": { "score": 65, "notes": "Red tone is correct where ink is dense, but the bleeding creates visible pink fringing that wasn't in the design." },
+    "print_resolution": { "score": 78, "notes": "Resolution of source file is adequate — this is a print execution failure, not a source file issue." },
+    "alignment": { "score": 88, "notes": "Design is centered properly." },
+    "color_bleeding": { "score": 12, "notes": "CRITICAL FAILURE. Red ink bleeding 1.5-2mm beyond all design boundaries. Worst at fine details (dragon whiskers, cloud edges). White fabric shows pink contamination in a halo pattern around the entire design. Likely cause: ink viscosity too low or fabric not properly pre-treated." },
+    "contrast": { "score": 55, "notes": "The bleeding reduces perceived contrast — edges look soft/fuzzy rather than crisp." },
+    "fabric_compatibility": { "score": 50, "notes": "White cotton appears to have wicked the ink — possible pre-treatment failure or wrong ink formulation for this fabric." }
+  },
+  "failure_categories": ["color_bleeding"],
+  "human_reviewer": "James Rodriguez",
+  "review_date": "2026-04-11",
+  "reviewer_notes": "Textbook ink bleeding case. The pink halo is unmistakable — red ink wicking into untreated cotton fibers. Root cause is likely pre-treatment failure (DTG) or too much ink pressure (screen print). This is a PROCESS error, not a design error. The design file is fine; the execution failed."
+}

@@ -1,0 +1,179 @@
+{
+  "sample_id": "FAIL-106",
+  "image_ref": "s3://shirt-quality-standards-123456789012/labeled-samples/images/FAIL-106-stretched-distorted-cotton.jpg",
+  "has_real_image": true,
+
+  "verdict": "FAIL",
+  "score": 32,
+  "confidence": 96,
+
+  "description": "Light grey cotton t-shirt with center-chest graphic that has been severely distorted during the printing process. The design — which should be a square/rectangular illustration — appears stretched horizontally by approximately 20% and compressed vertically by 10%, making circular elements appear as ovals and square borders appear as rectangles. Additionally, the design has a visible 3-degree clockwise rotation. The distortion suggests the garment was improperly loaded on the print pallet or the fabric was stretched during loading.",
+
+  "design_metadata": {
+    "style": "graphic_illustration",
+    "technique": "screen_print",
+    "color_count": 3,
+    "ink_colors": ["black", "red", "gold"],
+    "design_type": "framed_illustration",
+    "placement": "center_chest",
+    "design_coverage_percent": 35,
+    "expected_artifacts": [],
+    "source_resolution_dpi": 300,
+    "fabric_color": "light_grey",
+    "fabric_type": "cotton_jersey"
+  },
+
+  "dimensions": {
+    "print_resolution": {
+      "score": 65,
+      "weight": 0.25,
+      "severity": "minor",
+      "notes": "Resolution of the source artwork is adequate but the stretching has affected perceived quality. Horizontal stretching has elongated fine details, making thin vertical lines appear thinner and horizontal lines appear thicker. Text readability is affected by the aspect ratio distortion.",
+      "measurements": {
+        "estimated_dpi": 260,
+        "fine_line_width_mm": 0.5,
+        "smallest_text_height_mm": 4,
+        "distortion_effect_on_resolution": "moderate"
+      }
+    },
+    "color_accuracy": {
+      "score": 75,
+      "weight": 0.25,
+      "severity": "none",
+      "notes": "Color reproduction itself is adequate. The black, red, and gold are close to specification. Distortion doesn't directly affect color accuracy — this dimension is scored independently of the geometric failure.",
+      "measurements": {
+        "delta_e": 3.0,
+        "ink_density_variance": "low"
+      }
+    },
+    "alignment": {
+      "score": 10,
+      "weight": 0.20,
+      "severity": "critical",
+      "notes": "CRITICAL FAILURE on multiple alignment dimensions: (1) Design is rotated 3 degrees clockwise — clearly visible in the frame borders which should be horizontal/vertical. (2) Horizontal stretch of 20% distorts the design's aspect ratio — circles become ovals. (3) Vertical compression of 10% compounds the aspect ratio issue. (4) Combined effect: the design looks visibly wrong even to untrained observers.",
+      "measurements": {
+        "horizontal_offset_mm": 5,
+        "vertical_offset_mm": -3,
+        "rotation_degrees": 3.0,
+        "horizontal_stretch_percent": 20,
+        "vertical_compression_percent": 10,
+        "aspect_ratio_distortion": "1.33:1 (should be 1:1)",
+        "circles_appear_as": "horizontal_ovals"
+      }
+    },
+    "color_bleeding": {
+      "score": 78,
+      "weight": 0.15,
+      "severity": "none",
+      "notes": "No significant bleeding. The ink itself was applied correctly — the failure is in geometry, not ink behavior.",
+      "measurements": {
+        "max_bleed_mm": 0.3,
+        "affected_area_percent": 0
+      }
+    },
+    "contrast": {
+      "score": 70,
+      "weight": 0.10,
+      "severity": "minor",
+      "notes": "Contrast is adequate for the color combination. The distortion makes text harder to read at distance due to unfamiliar proportions, but the color contrast itself is acceptable.",
+      "measurements": {
+        "contrast_ratio": "8:1",
+        "readability_distance_m": 2,
+        "readability_impaired_by_distortion": true
+      }
+    },
+    "fabric_compatibility": {
+      "score": 40,
+      "weight": 0.05,
+      "severity": "moderate",
+      "notes": "The fabric shows signs of having been stretched during loading. There are subtle tension lines radiating from the print area where the stretched cotton has partially relaxed after printing. This confirms the root cause is garment handling, not file preparation.",
+      "measurements": {
+        "ink_adhesion": "good",
+        "fabric_distortion": "severe",
+        "hand_feel": "normal",
+        "tension_lines_visible": true,
+        "fabric_relaxation_pattern": "radial_from_center"
+      }
+    }
+  },
+
+  "defects": [
+    {
+      "defect_id": "DEF-FAIL106-01",
+      "name": "horizontal_stretch_distortion",
+      "category": "alignment",
+      "type": "geometric_distortion",
+      "severity": "critical",
+      "location": "entire_design",
+      "description": "Design is stretched 20% horizontally, changing the intended aspect ratio. Circles appear as horizontal ovals, square frames appear as rectangles. The distortion is consistent across the entire design, confirming it's a garment-loading issue not a file issue.",
+      "measurements": {
+        "stretch_percent": 20,
+        "direction": "horizontal",
+        "uniformity": "consistent",
+        "aspect_ratio_actual": "1.33:1",
+        "aspect_ratio_intended": "1:1"
+      },
+      "acceptable_threshold": "Maximum 3% dimensional distortion is acceptable. 20% is catastrophic.",
+      "remediation": "Reprint on properly loaded garment. Verify pallet guides prevent lateral stretch."
+    },
+    {
+      "defect_id": "DEF-FAIL106-02",
+      "name": "rotation_misalignment",
+      "category": "alignment",
+      "type": "rotation",
+      "severity": "severe",
+      "location": "entire_design",
+      "description": "Design is rotated 3 degrees clockwise from true horizontal. Frame borders that should be parallel to the garment's collar seam are visibly angled.",
+      "measurements": {
+        "rotation_degrees": 3.0,
+        "acceptable_threshold_degrees": 0.5,
+        "visual_reference": "frame_borders_vs_collar_seam"
+      },
+      "acceptable_threshold": "Maximum 0.5 degree rotation is acceptable. 3 degrees is obviously visible.",
+      "remediation": "Ensure garment is squared to pallet guides before printing. Check pallet guide alignment."
+    },
+    {
+      "defect_id": "DEF-FAIL106-03",
+      "name": "vertical_compression",
+      "category": "alignment",
+      "type": "geometric_distortion",
+      "severity": "moderate",
+      "location": "entire_design",
+      "description": "Design is compressed 10% vertically, shortening the intended height. Combined with horizontal stretch, this creates a 'squished wide' appearance.",
+      "measurements": {
+        "compression_percent": 10,
+        "direction": "vertical",
+        "combined_with_horizontal_stretch": true
+      },
+      "acceptable_threshold": "Maximum 3% dimensional distortion in any axis",
+      "remediation": "Resolved by proper garment loading — fabric shouldn't be under tension during printing"
+    }
+  ],
+
+  "root_cause": {
+    "primary": "garment_loading",
+    "secondary": "pallet_configuration",
+    "analysis": "The garment was stretched laterally when loaded onto the print pallet. This is confirmed by: (1) uniform horizontal stretch across entire design, (2) fabric tension lines visible after printing, (3) slight vertical compression consistent with lateral pull thinning the fabric vertically. The 3-degree rotation suggests the garment was also loaded slightly askew on the pallet. The pallet guides may be set too wide, allowing operator to stretch the fabric to fill the guide area.",
+    "prevention": "1) Set pallet guides to match garment size exactly — no room for stretching. 2) Train operators: fabric should rest naturally on pallet, never pulled tight. 3) Use tacky pallet adhesive to hold fabric in place without requiring stretch. 4) Visual QC check before screen contact: verify a reference grid or measurement marks. 5) Consider adding registration marks to garment loading template.",
+    "contributing_factors": ["pallet_guides_too_wide", "operator_stretched_fabric", "no_pre_print_geometry_check", "garment_not_squared_to_pallet"]
+  },
+
+  "spatial": {
+    "design_bounds_percent": { "x": 15, "y": 18, "width": 70, "height": 50 },
+    "defect_zones": [
+      { "zone": "entire_design_distorted", "bounds_percent": { "x": 15, "y": 18, "width": 70, "height": 50 } }
+    ],
+    "placement_offset_mm": { "horizontal": 5, "vertical": -3 }
+  },
+
+  "comparisons": {
+    "similar_passes": ["PASS-101", "PASS-103"],
+    "similar_fails": ["FAIL-103"],
+    "edge_case_notes": "Minor geometric distortion (1-3%) can be hard to detect and may be within fabric tolerance. The threshold is 3%. This sample at 20% horizontal is catastrophic and immediately obvious. NOTE: Some designs are intentionally non-square (panoramic, vertical, etc.) — always compare observed geometry to design metadata before flagging distortion.",
+    "distinguishing_factor": "Diagnostic signals: (1) Compare aspect ratio of known-circular elements (should be 1:1, here is 1.33:1). (2) Check frame borders or text baselines against garment horizont. (3) Look for fabric tension lines radiating from print area. (4) Uniform distortion across entire design = garment loading (vs. partial distortion = screen issue)."
+  },
+
+  "human_reviewer": "James Torres",
+  "review_date": "2026-05-16",
+  "reviewer_notes": "Textbook garment loading error. The 3-degree rotation makes it immediately obvious to any viewer. The agent should identify geometric distortion by: (1) measuring angles of known-horizontal elements (frame borders, text baselines), (2) checking circularity of known-circular elements, (3) comparing aspect ratios to design spec. Confidence should be very high for this type of defect — it's unambiguous."
+}

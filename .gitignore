@@ -1,0 +1,44 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Java build
+service/target/
+**/*.class
+**/*.jar
+**/*.war
+
+# Maven
+.mvn/wrapper/maven-wrapper.jar
+
+# Node / TypeScript
+**/node_modules/
+**/dist/
+*.tsbuildinfo
+
+# CDK
+infra/cdk.out/
+infra/cdk.context.json
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.swp
+
+# Logs
+*.log
+npm-debug.log*
+
+# Env / local config
+.env
+.env.local
+*.local
+
+# AWS test outputs
+*.payload.json
+test-payload*.json
+
+# Claude Code local config (user-specific)
+.claude/
+.mcp.json

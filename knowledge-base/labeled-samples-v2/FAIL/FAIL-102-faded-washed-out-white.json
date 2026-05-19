@@ -1,0 +1,170 @@
+{
+  "sample_id": "FAIL-102",
+  "image_ref": "s3://shirt-quality-standards-123456789012/labeled-samples/images/FAIL-102-faded-washed-out-white.jpg",
+  "has_real_image": true,
+
+  "verdict": "FAIL",
+  "score": 42,
+  "confidence": 92,
+
+  "description": "White cotton t-shirt with center-chest graphic that has experienced severe color fading and washout. The original design appears to be a vibrant multi-color illustration but colors have faded uniformly by 50-60% from their intended saturation. The print now appears ghostly and washed-out, with light colors barely visible against the white substrate.",
+
+  "design_metadata": {
+    "style": "graphic_illustration",
+    "technique": "dtg_print",
+    "color_count": 5,
+    "ink_colors": ["red", "blue", "green", "yellow", "black"],
+    "design_type": "complex_illustration",
+    "placement": "center_chest",
+    "design_coverage_percent": 40,
+    "expected_artifacts": [],
+    "source_resolution_dpi": 300,
+    "fabric_color": "white",
+    "fabric_type": "cotton_jersey"
+  },
+
+  "dimensions": {
+    "print_resolution": {
+      "score": 70,
+      "weight": 0.25,
+      "severity": "minor",
+      "notes": "Underlying resolution appears adequate — line detail is present but difficult to see due to extreme fading. Where black ink remains visible, edges are reasonably sharp. The resolution issue is secondary to the catastrophic color loss.",
+      "measurements": {
+        "estimated_dpi": 250,
+        "fine_line_width_mm": 0.5,
+        "smallest_text_height_mm": 4,
+        "detail_visibility_impaired_by_fading": true
+      }
+    },
+    "color_accuracy": {
+      "score": 15,
+      "weight": 0.25,
+      "severity": "critical",
+      "notes": "Catastrophic color accuracy failure. All colors have faded uniformly by 50-60% from their intended saturation. Red appears as light pink. Blue appears as pale sky blue. Green is barely distinguishable from the white fabric. Yellow is effectively invisible. Only black retains partial density. Delta-E values are far beyond acceptable range.",
+      "measurements": {
+        "delta_e": 35,
+        "ink_density_variance": "extreme",
+        "saturation_loss_percent": 58,
+        "colors_below_visibility_threshold": 2,
+        "remaining_color_density_percent": {
+          "red": 40,
+          "blue": 45,
+          "green": 30,
+          "yellow": 15,
+          "black": 65
+        }
+      }
+    },
+    "alignment": {
+      "score": 85,
+      "weight": 0.20,
+      "severity": "none",
+      "notes": "Design placement appears correct. The catastrophic failure is in color execution, not positioning.",
+      "measurements": {
+        "horizontal_offset_mm": 1,
+        "vertical_offset_mm": 0,
+        "rotation_degrees": 0
+      }
+    },
+    "color_bleeding": {
+      "score": 55,
+      "weight": 0.15,
+      "severity": "moderate",
+      "notes": "Due to the low ink density, color boundaries are indistinct. The faded colors bleed into each other in a hazy manner, particularly at edges where already-thin ink coverage becomes translucent. This is a consequence of the underinking/fading, not a separate bleed defect.",
+      "measurements": {
+        "max_bleed_mm": 2.0,
+        "affected_area_percent": 35,
+        "bleed_type": "translucency_overlap"
+      }
+    },
+    "contrast": {
+      "score": 20,
+      "weight": 0.10,
+      "severity": "critical",
+      "notes": "Near-zero contrast for lighter colors. The design barely reads against the white substrate. From more than 1 meter away, only the black elements and darkest red areas are identifiable. The overall design appears as a ghost/shadow of what it should be.",
+      "measurements": {
+        "contrast_ratio": "1.5:1",
+        "readability_distance_m": 0.5,
+        "colors_invisible_at_1m": ["yellow", "green"]
+      }
+    },
+    "fabric_compatibility": {
+      "score": 45,
+      "weight": 0.05,
+      "severity": "moderate",
+      "notes": "The white cotton fabric shows no damage but has clearly not received adequate ink. The weave texture is visible through all colored areas except black. This suggests either massively insufficient ink volume during printing or premature ink degradation.",
+      "measurements": {
+        "ink_adhesion": "poor_due_to_thin_film",
+        "fabric_distortion": "none",
+        "hand_feel": "barely_perceptible",
+        "fabric_texture_through_ink": true
+      }
+    }
+  },
+
+  "defects": [
+    {
+      "defect_id": "DEF-FAIL102-01",
+      "name": "catastrophic_color_fading",
+      "category": "color",
+      "type": "ink_density_failure",
+      "severity": "critical",
+      "location": "entire_design",
+      "description": "All colors have lost 50-60% of their intended saturation. The print appears ghostly and washed-out. Two colors (yellow, green) are effectively invisible on the white substrate.",
+      "measurements": {
+        "saturation_loss_percent": 58,
+        "affected_area_percent": 100,
+        "colors_invisible": ["yellow", "green"],
+        "colors_severely_faded": ["red", "blue"],
+        "only_partially_retained": ["black"]
+      },
+      "acceptable_threshold": "Maximum 10% saturation loss from reference is acceptable. 58% is catastrophic.",
+      "remediation": "Full reprint required. Investigate root cause before reprinting."
+    },
+    {
+      "defect_id": "DEF-FAIL102-02",
+      "name": "insufficient_contrast",
+      "category": "visibility",
+      "type": "readability_failure",
+      "severity": "critical",
+      "location": "light_color_areas",
+      "description": "Yellow and green elements are below the minimum visibility threshold against white fabric. The design does not meet basic readability requirements.",
+      "measurements": {
+        "contrast_ratio_yellow": "1.1:1",
+        "contrast_ratio_green": "1.3:1",
+        "minimum_acceptable_ratio": "3:1",
+        "wcag_aa_ratio": "4.5:1"
+      },
+      "acceptable_threshold": "All design elements must maintain minimum 3:1 contrast ratio",
+      "remediation": "Increase ink density for all colors, especially light colors on white substrate"
+    }
+  ],
+
+  "root_cause": {
+    "primary": "ink_curing_failure",
+    "secondary": "possible_pre_treatment_issue",
+    "analysis": "Uniform 50-60% fading across all colors strongly suggests a systemic issue rather than a single-color problem. Most likely causes: (1) DTG pre-treatment was not applied or was insufficient, causing ink to not bond properly to fibers and washing out; (2) Cure/heat press temperature was too low or duration too short, leaving ink un-polymerized; (3) Premature wash before full cure. The uniform nature rules out ink cartridge issues (which would affect single colors).",
+    "prevention": "1) Verify pre-treatment application with UV light before printing. 2) Log heat press temperature and time for every garment. 3) Enforce 24-hour cure wait before first wash. 4) Pull first garment from each batch for wash-test validation before continuing.",
+    "contributing_factors": ["inadequate_pre_treatment", "under_curing", "possible_premature_washing"]
+  },
+
+  "spatial": {
+    "design_bounds_percent": { "x": 20, "y": 15, "width": 60, "height": 55 },
+    "defect_zones": [
+      { "zone": "complete_fading", "bounds_percent": { "x": 20, "y": 15, "width": 60, "height": 55 } },
+      { "zone": "invisible_elements", "bounds_percent": { "x": 25, "y": 20, "width": 30, "height": 40 } }
+    ],
+    "placement_offset_mm": { "horizontal": 1, "vertical": 0 }
+  },
+
+  "comparisons": {
+    "similar_passes": ["PASS-104"],
+    "similar_fails": ["FAIL-101"],
+    "edge_case_notes": "Do NOT confuse uniform fading (this sample, a FAIL) with vintage/distressed intentional muting (COND-102). Key differences: (1) This design has no vintage style indicators — it's meant to be vibrant; (2) The fading is perfectly uniform across all areas (process failure) vs. artistic/selective (intentional style); (3) Colors are below visibility threshold, which is never intentional.",
+    "distinguishing_factor": "Uniform saturation loss + non-vintage design style + colors below visibility = clear FAIL. The uniformity is actually the strongest signal — it proves this is a process failure affecting the entire print rather than a design choice."
+  },
+
+  "human_reviewer": "Maria Chen",
+  "review_date": "2026-05-16",
+  "reviewer_notes": "Classic DTG cure failure. The uniformity of the fading makes this easy to diagnose but the agent needs to learn the distinction between intentional muting (vintage style) and unintentional fading. Key rule: if the design metadata/style does NOT indicate vintage/distressed/weathered intent, then significant desaturation is always a FAIL. No ambiguity here — score 42, high confidence."
+}

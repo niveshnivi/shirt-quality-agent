@@ -1,0 +1,187 @@
+{
+  "sample_id": "FAIL-103",
+  "image_ref": "s3://shirt-quality-standards-123456789012/labeled-samples/images/FAIL-103-misaligned-multicolor-navy.jpg",
+  "has_real_image": false,
+
+  "verdict": "FAIL",
+  "score": 38,
+  "confidence": 94,
+
+  "description": "Navy blue cotton t-shirt with center-chest multi-color screen print graphic. The design features a complex 4-color illustration (white, red, yellow, teal) but suffers from severe registration/alignment errors between color layers. Each color plate is offset from the others by 2-4mm, creating visible ghosting, color fringing, and doubled outlines that destroy the design's intended appearance.",
+
+  "design_metadata": {
+    "style": "graphic_illustration",
+    "technique": "screen_print",
+    "color_count": 4,
+    "ink_colors": ["white_underbase", "red", "yellow", "teal"],
+    "design_type": "multi_layer_illustration",
+    "placement": "center_chest",
+    "design_coverage_percent": 45,
+    "expected_artifacts": [],
+    "source_resolution_dpi": 300,
+    "fabric_color": "navy_blue",
+    "fabric_type": "cotton_jersey"
+  },
+
+  "dimensions": {
+    "print_resolution": {
+      "score": 55,
+      "weight": 0.25,
+      "severity": "moderate",
+      "notes": "Individual color layers appear to have adequate resolution, but the misregistration creates apparent blurriness. Edges that should be sharp have doubled/tripled outlines from offset layers. Fine detail is destroyed by the layering error. What would be crisp lines become smeared bands 2-4mm wide.",
+      "measurements": {
+        "estimated_dpi": 280,
+        "fine_line_width_mm": "N/A_due_to_misregistration",
+        "smallest_text_height_mm": 5,
+        "effective_sharpness": "severely_degraded",
+        "text_legibility": "impaired"
+      }
+    },
+    "color_accuracy": {
+      "score": 30,
+      "weight": 0.25,
+      "severity": "severe",
+      "notes": "Color accuracy is destroyed by misregistration. Where colors should overlap (e.g., white underbase beneath red), they're offset — creating areas where navy fabric shows through color layers (missing underbase) and areas where white underbase is exposed without the intended top color. The intended color palette is unrecognizable in overlap zones.",
+      "measurements": {
+        "delta_e": 28,
+        "ink_density_variance": "extreme",
+        "registration_offset_mm": 3.5,
+        "color_overlap_accuracy_percent": 25,
+        "unintended_color_mixing_zones": 15
+      }
+    },
+    "alignment": {
+      "score": 15,
+      "weight": 0.20,
+      "severity": "critical",
+      "notes": "CRITICAL FAILURE: Each of the 4 color layers is misaligned from the others. White underbase is shifted 2mm right, red is shifted 3mm left and 1mm down, yellow is shifted 1mm up, teal is shifted 4mm right. The result is a design where no two colors properly align to their intended positions. The overall design placement on the garment (centering) is acceptable, but inter-layer registration is catastrophically failed.",
+      "measurements": {
+        "horizontal_offset_mm": 0,
+        "vertical_offset_mm": 0,
+        "rotation_degrees": 0,
+        "inter_layer_registration": {
+          "white_to_red_offset_mm": 3.5,
+          "white_to_yellow_offset_mm": 2.2,
+          "white_to_teal_offset_mm": 4.0,
+          "red_to_yellow_offset_mm": 3.0
+        },
+        "max_acceptable_registration_mm": 0.5
+      }
+    },
+    "color_bleeding": {
+      "score": 40,
+      "weight": 0.15,
+      "severity": "moderate",
+      "notes": "The misregistration creates apparent bleeding — colors appear to extend beyond their boundaries because they're shifted. What appears as bleed is actually correct color placement but on the wrong layer position. True bleeding is minimal, but the visual effect is indistinguishable from severe bleeding.",
+      "measurements": {
+        "max_bleed_mm": 0.5,
+        "apparent_bleed_mm": 4.0,
+        "affected_area_percent": 60,
+        "bleed_type": "misregistration_apparent"
+      }
+    },
+    "contrast": {
+      "score": 50,
+      "weight": 0.10,
+      "severity": "moderate",
+      "notes": "Where the white underbase has shifted away from its top colors, there are unintended white patches that create visual noise. Where top colors lack underbase coverage, they appear desaturated against the navy fabric. The contrast pattern is chaotic rather than following the design's intended hierarchy.",
+      "measurements": {
+        "contrast_ratio": "variable_3_to_12:1",
+        "readability_distance_m": 1,
+        "visual_coherence": "severely_compromised"
+      }
+    },
+    "fabric_compatibility": {
+      "score": 60,
+      "weight": 0.05,
+      "severity": "minor",
+      "notes": "Where ink is properly deposited (ignoring registration issues), adhesion and fabric interaction are adequate. The fabric itself is not the problem — this is purely a printing process failure.",
+      "measurements": {
+        "ink_adhesion": "good",
+        "fabric_distortion": "none",
+        "hand_feel": "heavy_layered"
+      }
+    }
+  },
+
+  "defects": [
+    {
+      "defect_id": "DEF-FAIL103-01",
+      "name": "critical_misregistration",
+      "category": "alignment",
+      "type": "inter_layer_registration_failure",
+      "severity": "critical",
+      "location": "entire_design",
+      "description": "All 4 color layers are misaligned from each other by 2-4mm. Maximum offset is 4mm (teal layer). This exceeds acceptable tolerance by 8x.",
+      "measurements": {
+        "max_offset_mm": 4.0,
+        "average_offset_mm": 3.2,
+        "acceptable_tolerance_mm": 0.5,
+        "layers_affected": 4,
+        "layers_total": 4
+      },
+      "acceptable_threshold": "Maximum 0.5mm inter-layer offset is acceptable. Anything above 1mm is FAIL.",
+      "remediation": "Full reprint. Verify pallet registration system. Check screen frame tension. Ensure garment is properly secured to pallet with no movement between color passes."
+    },
+    {
+      "defect_id": "DEF-FAIL103-02",
+      "name": "underbase_exposure",
+      "category": "color",
+      "type": "unintended_color_visibility",
+      "severity": "severe",
+      "location": "design_perimeter",
+      "description": "White underbase is visible in areas where it should be covered by top colors. Creates unintended white fringe around colored elements.",
+      "measurements": {
+        "exposed_underbase_area_percent": 20,
+        "fringe_width_mm": 3,
+        "visibility_severity": "obvious"
+      },
+      "acceptable_threshold": "Zero underbase exposure is acceptable. Any visible underbase outside design boundaries is a defect.",
+      "remediation": "Correct registration eliminates this issue entirely"
+    },
+    {
+      "defect_id": "DEF-FAIL103-03",
+      "name": "color_gap_showing_substrate",
+      "category": "color",
+      "type": "missing_underbase_coverage",
+      "severity": "severe",
+      "location": "color_fill_areas",
+      "description": "Where top colors have shifted away from their underbase, they print directly on navy fabric, appearing severely desaturated. Creates patchwork of full-color and washed-out zones within what should be uniform color areas.",
+      "measurements": {
+        "gap_area_percent": 30,
+        "desaturation_in_gaps_percent": 60,
+        "affected_colors": ["red", "yellow", "teal"]
+      },
+      "acceptable_threshold": "100% of color areas must have proper underbase coverage",
+      "remediation": "Correct registration provides proper underbase-to-topcoat alignment"
+    }
+  ],
+
+  "root_cause": {
+    "primary": "printing_process",
+    "secondary": "equipment_failure",
+    "analysis": "Multi-screen registration failure affecting all layers indicates a systematic equipment issue rather than operator error on a single screen. Most likely: (1) Pallet registration pins are worn/loose, allowing garment movement between color passes; (2) Screen frames have different tension levels causing inconsistent snap-off; (3) Press micro-registration was not performed before this batch; (4) Garment shifted on pallet during rotation between print heads.",
+    "prevention": "1) Perform registration test print on each batch before production. 2) Replace worn pallet pins on regular maintenance schedule. 3) Verify screen frame tension with tensiometer before mounting. 4) Use registration marks on each screen and verify alignment before first garment. 5) Apply adequate pallet adhesive to prevent garment movement.",
+    "contributing_factors": ["pallet_registration_failure", "possible_screen_tension_variance", "no_pre_production_test_print"]
+  },
+
+  "spatial": {
+    "design_bounds_percent": { "x": 18, "y": 12, "width": 64, "height": 60 },
+    "defect_zones": [
+      { "zone": "full_misregistration", "bounds_percent": { "x": 18, "y": 12, "width": 64, "height": 60 } },
+      { "zone": "worst_offset_area", "bounds_percent": { "x": 50, "y": 20, "width": 30, "height": 40 } }
+    ],
+    "placement_offset_mm": { "horizontal": 0, "vertical": 0 }
+  },
+
+  "comparisons": {
+    "similar_passes": ["PASS-104", "PASS-101"],
+    "similar_fails": ["FAIL-101"],
+    "edge_case_notes": "Minor misregistration (0.3-0.5mm) can be acceptable and even unnoticeable to consumers. The threshold is 0.5mm. This sample at 3-4mm is catastrophic and instantly obvious. Do NOT confuse intentional 'misprint' streetwear aesthetic (rare) with actual registration failure — check design metadata for style intent.",
+    "distinguishing_factor": "Registration offset exceeding 0.5mm between any two layers = automatic FAIL for standard (non-artistic-misprint) designs. This sample at 3-4mm is unambiguous. The exposed underbase and substrate-through-topcoat patterns are uniquely identifiable signals of registration failure."
+  },
+
+  "human_reviewer": "James Torres",
+  "review_date": "2026-05-16",
+  "reviewer_notes": "Catastrophic registration failure. The agent should identify this with very high confidence. Training points: (1) Look for 'doubled' outlines or ghosting — this is the visual signature of misregistration. (2) Exposed white areas at design edges suggest shifted underbase. (3) Desaturated patches in color fills suggest top color separated from underbase. These three signals together are definitive."
+}

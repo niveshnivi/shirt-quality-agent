@@ -1,0 +1,116 @@
+{
+  "sample_id": "PASS-105",
+  "image_ref": "s3://shirt-quality-standards-123456789012/labeled-samples/images/PASS-105-band-tee-vivid-black.jpg",
+  "has_real_image": true,
+
+  "verdict": "PASS",
+  "score": 90,
+  "confidence": 93,
+
+  "description": "Black cotton heavyweight t-shirt with large center-chest multi-color graphic in band merchandise style. Design features vivid saturated colors (red, blue, purple, yellow, white) in a complex illustration covering approximately 55% of the front. Screen print technique with discharge base (bleached fabric base instead of white underbase) creating vibrant colors on black with softer hand-feel.",
+
+  "design_metadata": {
+    "style": "band_merchandise",
+    "technique": "screen_print_discharge",
+    "color_count": 5,
+    "ink_colors": ["red", "blue", "purple", "yellow", "white"],
+    "design_type": "complex_illustration",
+    "placement": "center_chest_large",
+    "design_coverage_percent": 55,
+    "expected_artifacts": ["discharge_base_slight_cream_tone", "fabric_softening_in_print_area"],
+    "source_resolution_dpi": 300,
+    "fabric_color": "black",
+    "fabric_type": "cotton_heavyweight"
+  },
+
+  "dimensions": {
+    "print_resolution": {
+      "score": 91,
+      "weight": 0.25,
+      "severity": "none",
+      "notes": "Excellent resolution across the large print area. Fine detail lines are sharp and well-defined. Typography within the illustration is crisp and legible at multiple sizes. The discharge base doesn't degrade resolution — line edges are as clean as standard screen print.",
+      "measurements": {
+        "estimated_dpi": 300,
+        "fine_line_width_mm": 0.4,
+        "smallest_text_height_mm": 3.5
+      }
+    },
+    "color_accuracy": {
+      "score": 89,
+      "weight": 0.25,
+      "severity": "none",
+      "notes": "Colors are vibrant and saturated on the discharge base. The cream-toned base (discharge doesn't achieve pure white) slightly warms all colors, but this is expected and accounted for in the design. Red is vivid, blue is true, purple has good depth, yellow is bright. No color-to-color contamination.",
+      "measurements": {
+        "delta_e": 2.5,
+        "ink_density_variance": "low",
+        "discharge_base_tone": "slight_cream",
+        "color_warmth_shift": "expected_minimal"
+      }
+    },
+    "alignment": {
+      "score": 92,
+      "weight": 0.20,
+      "severity": "none",
+      "notes": "Perfectly centered on the garment. The large design is well-positioned with appropriate margins on all sides. Registration between the 5 color layers is excellent — no visible offset between any two layers.",
+      "measurements": {
+        "horizontal_offset_mm": 0,
+        "vertical_offset_mm": 0,
+        "rotation_degrees": 0,
+        "inter_layer_registration_mm": 0.2
+      }
+    },
+    "color_bleeding": {
+      "score": 90,
+      "weight": 0.15,
+      "severity": "none",
+      "notes": "Clean color boundaries throughout. The discharge base provides a stable light surface for color layers to sit on, reducing bleed risk. No ink migration between adjacent color zones. Edges are sharp even at tight color-to-color transitions.",
+      "measurements": {
+        "max_bleed_mm": 0.2,
+        "affected_area_percent": 0
+      }
+    },
+    "contrast": {
+      "score": 93,
+      "weight": 0.10,
+      "severity": "none",
+      "notes": "Excellent contrast — vivid colors on the discharge base (light) which is surrounded by black fabric (dark) creating a natural frame effect. The design pops against the black garment. Individual color elements have strong internal contrast hierarchy.",
+      "measurements": {
+        "contrast_ratio": "12:1",
+        "readability_distance_m": 4
+      }
+    },
+    "fabric_compatibility": {
+      "score": 88,
+      "weight": 0.05,
+      "severity": "none",
+      "notes": "Discharge printing softens the fabric in the printed area (the bleaching process removes dye and some stiffening agents). This creates a premium hand-feel with no plastic-like ink layer. The heavyweight cotton handles the multi-color discharge process well without distortion. Expected slight cream tone from discharge is present.",
+      "measurements": {
+        "ink_adhesion": "excellent_molecular",
+        "fabric_distortion": "none",
+        "hand_feel": "soft_no_ink_feel",
+        "discharge_note": "Ink is IN the fabric, not ON it"
+      }
+    }
+  },
+
+  "defects": [],
+
+  "root_cause": null,
+
+  "spatial": {
+    "design_bounds_percent": { "x": 12, "y": 10, "width": 76, "height": 70 },
+    "defect_zones": [],
+    "placement_offset_mm": { "horizontal": 0, "vertical": 0 }
+  },
+
+  "comparisons": {
+    "similar_passes": ["PASS-102", "PASS-104"],
+    "similar_fails": ["FAIL-101"],
+    "edge_case_notes": "Discharge printing on black fabric creates a cream-colored base rather than pure white. This is EXPECTED and should not be flagged as color inaccuracy. The slight warmth in all colors is inherent to the technique. Compare with FAIL-101 (cracked print on black) — this sample shows how multi-color on black SHOULD look with proper technique selection (discharge instead of high-build plastisol).",
+    "distinguishing_factor": "Key assessment for discharge prints: (1) Accept cream base tone as normal; (2) Evaluate color vibrancy relative to cream base (not pure white); (3) Check for 'halo' effect (dark ring around design where discharge chemistry partially bleaches beyond design edges — not present here, which is ideal)."
+  },
+
+  "human_reviewer": "Maria Chen",
+  "review_date": "2026-05-16",
+  "reviewer_notes": "Excellent discharge print execution. This is important for agent training because discharge prints look different from standard screen prints — the agent must not penalize the cream base tone or the softer color saturation that comes with it. The tradeoff: slightly less vivid colors vs. dramatically better hand-feel and no cracking risk. For band merchandise where consumers wear-and-wash frequently, discharge is the premium choice."
+}

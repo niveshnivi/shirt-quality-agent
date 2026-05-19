@@ -1,0 +1,19 @@
+{
+  "sample_id": "FAIL-013",
+  "image_ref": "s3://quality-standards-source/labeled-samples/FAIL/misaligned-text-gray-tee.png",
+  "verdict": "FAIL",
+  "score": 38,
+  "description": "Three-line text design on gray t-shirt. 'THINK DIFFERENT' in bold sans-serif, 'create something' in script, 'EVERY DAY' in bold. The entire design is visibly rotated approximately 3 degrees clockwise and shifted 8mm to the left of center.",
+  "assessment": {
+    "color_accuracy": { "score": 90, "notes": "Black ink color is accurate. No color issues." },
+    "print_resolution": { "score": 88, "notes": "Text is sharp and clear. No resolution concerns." },
+    "alignment": { "score": 8, "notes": "CRITICAL FAILURE. Two issues: (1) Design rotated ~3° clockwise — clearly visible on horizontal text baselines. (2) Entire design offset 8mm to the left of center. Combined effect is immediately noticeable and unprofessional." },
+    "color_bleeding": { "score": 92, "notes": "No bleeding issues." },
+    "contrast": { "score": 88, "notes": "Black on gray — good contrast ratio 7:1." },
+    "fabric_compatibility": { "score": 85, "notes": "No fabric issues." }
+  },
+  "failure_categories": ["alignment"],
+  "human_reviewer": "Maria Chen",
+  "review_date": "2026-04-13",
+  "reviewer_notes": "This is a platen setup error — the screen or DTG platen was not properly aligned before printing. Notice that ALL three text lines share the same rotation, confirming it's a setup issue not a design file issue. The 8mm offset combined with 3° rotation is immediately visible to any customer. Clear FAIL even though color and resolution are perfect."
+}

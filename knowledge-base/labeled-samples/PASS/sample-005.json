@@ -1,0 +1,18 @@
+{
+  "sample_id": "PASS-005",
+  "image_ref": "s3://quality-standards-source/labeled-samples/PASS/band-logo-vintage-black-tee.png",
+  "verdict": "PASS",
+  "score": 92,
+  "description": "Vintage-style band logo on black t-shirt. Distressed/worn effect intentional. Cream/off-white skull graphic with red roses, text 'ETERNAL ECHO' in Gothic font above. Large full-front print.",
+  "assessment": {
+    "color_accuracy": { "score": 90, "notes": "Cream tone accurate to design. Red roses Delta-E 1.8. Intentional vintage/faded look preserved." },
+    "print_resolution": { "score": 93, "notes": "Distressed texture properly reproduced — halftone dots consistent. Gothic text sharp despite decorative complexity." },
+    "alignment": { "score": 94, "notes": "Full front design centered within 3mm. Balanced on the shirt body." },
+    "color_bleeding": { "score": 91, "notes": "Clean boundary between cream and red elements. No bleed into black fabric at edges." },
+    "contrast": { "score": 95, "notes": "Cream on black: ratio 14:1. Red on black: ratio 5:1. Excellent visibility." },
+    "fabric_compatibility": { "score": 90, "notes": "Underbase solid. No cracking at fold points. Vintage texture is printed, not a defect." }
+  },
+  "human_reviewer": "James Rodriguez",
+  "review_date": "2026-04-22",
+  "reviewer_notes": "Key learning: vintage/distressed designs have INTENTIONAL imperfections (worn spots, grain, halftone dots). These are NOT defects. Always reference design file. If the 'imperfection' matches the design file, it's a feature."
+}

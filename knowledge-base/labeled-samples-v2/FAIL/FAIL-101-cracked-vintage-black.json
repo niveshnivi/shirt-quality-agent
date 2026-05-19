@@ -1,0 +1,163 @@
+{
+  "sample_id": "FAIL-101",
+  "image_ref": "s3://shirt-quality-standards-123456789012/labeled-samples/images/FAIL-101-cracked-vintage-black.jpg",
+  "has_real_image": true,
+
+  "verdict": "FAIL",
+  "score": 35,
+  "confidence": 95,
+
+  "description": "Black cotton t-shirt with center-chest graphic design showing severe ink cracking and adhesion failure. The original design appears to be a multi-color illustrated graphic but the print surface has developed extensive crack networks through the ink film. Fabric is visible through crack lines. Large sections of ink are beginning to lift/peel at crack intersections.",
+
+  "design_metadata": {
+    "style": "graphic_illustration",
+    "technique": "screen_print",
+    "color_count": 4,
+    "ink_colors": ["white", "red", "blue", "grey"],
+    "design_type": "complex_illustration",
+    "placement": "center_chest",
+    "design_coverage_percent": 45,
+    "expected_artifacts": [],
+    "source_resolution_dpi": 300,
+    "fabric_color": "black",
+    "fabric_type": "cotton_jersey"
+  },
+
+  "dimensions": {
+    "print_resolution": {
+      "score": 40,
+      "weight": 0.25,
+      "severity": "severe",
+      "notes": "Original print resolution cannot be properly assessed due to extensive cracking obscuring fine detail. Where intact, the underlying print appears to have been adequate quality. The cracking has destroyed readability of fine text and thin line elements entirely.",
+      "measurements": {
+        "estimated_dpi": "N/A_due_to_cracking",
+        "fine_line_width_mm": "N/A",
+        "smallest_text_height_mm": "N/A",
+        "readable_area_percent": 40
+      }
+    },
+    "color_accuracy": {
+      "score": 30,
+      "weight": 0.25,
+      "severity": "severe",
+      "notes": "Color accuracy is severely compromised. Where the ink has cracked, the black substrate shows through, darkening all colors and destroying the intended color balance. White areas now appear grey-white due to crack line density. The overall design reads as significantly darker and more muted than intended.",
+      "measurements": {
+        "delta_e": 22,
+        "ink_density_variance": "extreme",
+        "color_integrity_percent": 35,
+        "substrate_visibility_percent": 40
+      }
+    },
+    "alignment": {
+      "score": 75,
+      "weight": 0.20,
+      "severity": "none",
+      "notes": "The original placement appears correct — centered and properly positioned. Alignment is not the issue with this garment.",
+      "measurements": {
+        "horizontal_offset_mm": 2,
+        "vertical_offset_mm": 0,
+        "rotation_degrees": 0
+      }
+    },
+    "color_bleeding": {
+      "score": 50,
+      "weight": 0.15,
+      "severity": "moderate",
+      "notes": "At crack intersections where ink is lifting, the exposed adhesive layer shows discoloration that bleeds into adjacent color zones. Additionally, where the ink film has peeled, residual ink stains the fabric irregularly.",
+      "measurements": {
+        "max_bleed_mm": 3,
+        "affected_area_percent": 25,
+        "bleed_type": "delamination_staining"
+      }
+    },
+    "contrast": {
+      "score": 45,
+      "weight": 0.10,
+      "severity": "moderate",
+      "notes": "The crack network reduces effective contrast by breaking up solid color areas with black fabric showing through. What was once a high-contrast multi-color design on black now appears fractured and visually noisy.",
+      "measurements": {
+        "contrast_ratio": "4:1",
+        "readability_distance_m": 0.5,
+        "visual_noise_level": "high"
+      }
+    },
+    "fabric_compatibility": {
+      "score": 15,
+      "weight": 0.05,
+      "severity": "critical",
+      "notes": "Complete ink adhesion failure. The ink film has separated from the fabric substrate across 60%+ of the design area. This indicates either: (1) incorrect ink formulation for the fabric type, (2) inadequate curing temperature/time, or (3) excessive ink film thickness preventing flexibility.",
+      "measurements": {
+        "ink_adhesion": "failed",
+        "fabric_distortion": "none",
+        "hand_feel": "cracked_rigid",
+        "delamination_percent": 60
+      }
+    }
+  },
+
+  "defects": [
+    {
+      "defect_id": "DEF-FAIL101-01",
+      "name": "severe_cracking",
+      "category": "adhesion",
+      "type": "ink_film_cracking",
+      "severity": "critical",
+      "location": "entire_design",
+      "description": "Dense network of cracks throughout the ink film. Crack lines are 0.5-2mm wide with black fabric visible through them. Cracks form irregular polygonal patterns typical of thermal stress or over-cured ink.",
+      "measurements": {
+        "crack_density_per_cm2": 8,
+        "crack_width_mm_avg": 1.0,
+        "crack_width_mm_max": 2.5,
+        "affected_area_percent": 85,
+        "crack_pattern": "polygonal_stress"
+      },
+      "acceptable_threshold": "Zero cracking is acceptable. Any visible cracking is a FAIL for non-distressed designs.",
+      "remediation": "Reprint with correct cure parameters. Reduce ink film thickness. Consider adding plasticizer to ink formula for flexibility."
+    },
+    {
+      "defect_id": "DEF-FAIL101-02",
+      "name": "ink_peeling",
+      "category": "adhesion",
+      "type": "delamination",
+      "severity": "critical",
+      "location": "crack_intersections",
+      "description": "At points where multiple crack lines intersect, the ink film is lifting away from the fabric. Small flakes of ink are detaching. This is progressive and will worsen with each wash.",
+      "measurements": {
+        "peel_zones_count": 12,
+        "largest_peel_area_mm2": 25,
+        "total_peeled_area_percent": 8,
+        "progressive": true
+      },
+      "acceptable_threshold": "Zero peeling is acceptable. Any ink lifting is an immediate FAIL.",
+      "remediation": "Cannot be repaired. Full reprint required."
+    }
+  ],
+
+  "root_cause": {
+    "primary": "curing_parameters",
+    "secondary": "ink_formulation",
+    "analysis": "The polygonal cracking pattern is characteristic of over-curing — the ink was exposed to too high a temperature or for too long, causing the plasticizer to evaporate and leaving a brittle film. Alternatively, the ink may lack sufficient plasticizer for the film thickness used. The thick multi-color layers (4 colors on black requires heavy ink deposit) compound the problem because thicker films are more susceptible to cracking.",
+    "prevention": "1) Verify cure temperature with thermal strips on each batch. 2) For multi-color on dark substrate (heavy ink deposit), use high-flexibility plastisol formula. 3) Flash-cure between color layers rather than single final cure. 4) Test bend/flex after curing before full production run.",
+    "contributing_factors": ["over_cure_temperature", "excessive_ink_film_thickness", "insufficient_plasticizer", "no_inter_layer_flash_cure"]
+  },
+
+  "spatial": {
+    "design_bounds_percent": { "x": 18, "y": 12, "width": 64, "height": 65 },
+    "defect_zones": [
+      { "zone": "severe_cracking", "bounds_percent": { "x": 18, "y": 12, "width": 64, "height": 65 } },
+      { "zone": "active_peeling", "bounds_percent": { "x": 25, "y": 25, "width": 40, "height": 35 } }
+    ],
+    "placement_offset_mm": { "horizontal": 2, "vertical": 0 }
+  },
+
+  "comparisons": {
+    "similar_passes": ["PASS-102"],
+    "similar_fails": ["FAIL-104"],
+    "edge_case_notes": "Cracking is NEVER acceptable in non-distressed designs. Do not confuse this with COND-102 (vintage distressed) where intentional cracking is part of the style. The key difference: (1) this design has NO distressed style indicators in the artwork, (2) the cracking is uniform/mechanical rather than artistic, (3) peeling is occurring which is never intentional.",
+    "distinguishing_factor": "Absolute FAIL indicators: (1) Ink physically separating from fabric (peeling). (2) Mechanical crack patterns (polygonal stress, not artistic). (3) Non-distressed design style means cracking is unintentional. Compare with PASS-102 (white on black, no cracking) to see healthy adhesion of same color-on-fabric combination."
+  },
+
+  "human_reviewer": "James Torres",
+  "review_date": "2026-05-16",
+  "reviewer_notes": "Textbook adhesion failure from over-curing. The agent should identify this with very high confidence. Key training point: cracking + peeling + non-distressed style = automatic FAIL regardless of other dimension scores. Do not average scores when a critical defect is present — a single critical defect overrides all other dimensions."
+}

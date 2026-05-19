@@ -1,0 +1,113 @@
+{
+  "sample_id": "PASS-104",
+  "image_ref": "s3://shirt-quality-standards-123456789012/labeled-samples/images/PASS-104-streetwear-bold-white.jpg",
+  "has_real_image": true,
+
+  "verdict": "PASS",
+  "score": 93,
+  "confidence": 95,
+
+  "description": "White oversized crew-neck t-shirt with large center-chest multi-color graphic. Design features bold streetwear-style illustration with vibrant saturated colors (red, blue, yellow, black) covering approximately 50% of the front. Heavy ink layering with solid fills and bold outlines. DTG (direct-to-garment) print technique evident from color gradation smoothness.",
+
+  "design_metadata": {
+    "style": "streetwear_bold",
+    "technique": "dtg_print",
+    "color_count": 6,
+    "ink_colors": ["black", "red", "blue", "yellow", "green", "white_highlight"],
+    "design_type": "complex_illustration",
+    "placement": "center_chest_full",
+    "design_coverage_percent": 50,
+    "expected_artifacts": ["slight_texture_variation_dtg"],
+    "source_resolution_dpi": 300,
+    "fabric_color": "white",
+    "fabric_type": "cotton_heavyweight"
+  },
+
+  "dimensions": {
+    "print_resolution": {
+      "score": 95,
+      "weight": 0.25,
+      "severity": "none",
+      "notes": "DTG printing achieves excellent resolution on this design. Color transitions are smooth without visible dot patterns. Fine detail lines within the illustration are sharp. No banding or stepping artifacts in gradient areas. The high source resolution (300 DPI) is fully realized in the output.",
+      "measurements": {
+        "estimated_dpi": 300,
+        "fine_line_width_mm": 0.3,
+        "smallest_text_height_mm": 3
+      }
+    },
+    "color_accuracy": {
+      "score": 94,
+      "weight": 0.25,
+      "severity": "none",
+      "notes": "All six colors are vibrant and saturated. Reds are deep without orange shifting. Blues are true cobalt without purple drift. Yellow is bright without greenish cast. Black outlines are dense and opaque. Color-to-color transitions show no muddying or cross-contamination.",
+      "measurements": {
+        "delta_e": 1.8,
+        "ink_density_variance": "very_low",
+        "color_gamut_coverage_percent": 92
+      }
+    },
+    "alignment": {
+      "score": 93,
+      "weight": 0.20,
+      "severity": "none",
+      "notes": "Design is perfectly centered on the garment both horizontally and vertically. The illustration's visual weight is balanced. Top edge of design begins at appropriate distance from collar. Bottom edge has comfortable margin above hem.",
+      "measurements": {
+        "horizontal_offset_mm": 0,
+        "vertical_offset_mm": 0,
+        "rotation_degrees": 0
+      }
+    },
+    "color_bleeding": {
+      "score": 91,
+      "weight": 0.15,
+      "severity": "none",
+      "notes": "DTG on white fabric minimizes bleeding risk. Color boundaries are sharp throughout. No ink migration between adjacent color zones (red-to-blue, yellow-to-black transitions all clean). White fabric provides stable base with no substrate bleed-through concerns.",
+      "measurements": {
+        "max_bleed_mm": 0.15,
+        "affected_area_percent": 0
+      }
+    },
+    "contrast": {
+      "score": 95,
+      "weight": 0.10,
+      "severity": "none",
+      "notes": "Multi-color design on white fabric achieves maximum vibrancy. All colors pop against the white substrate. Black outlines provide strong structural definition. Design is immediately eye-catching and readable from distance.",
+      "measurements": {
+        "contrast_ratio": "14:1",
+        "readability_distance_m": 5
+      }
+    },
+    "fabric_compatibility": {
+      "score": 90,
+      "weight": 0.05,
+      "severity": "none",
+      "notes": "Heavyweight cotton handles the multi-layer DTG ink well. No fabric distortion from ink weight. Print feels integrated into the fabric rather than sitting on top. The heavier fabric weight prevents ink show-through to the back.",
+      "measurements": {
+        "ink_adhesion": "excellent",
+        "fabric_distortion": "none",
+        "hand_feel": "soft_integrated"
+      }
+    }
+  },
+
+  "defects": [],
+
+  "root_cause": null,
+
+  "spatial": {
+    "design_bounds_percent": { "x": 15, "y": 12, "width": 70, "height": 65 },
+    "defect_zones": [],
+    "placement_offset_mm": { "horizontal": 0, "vertical": 0 }
+  },
+
+  "comparisons": {
+    "similar_passes": ["PASS-101", "PASS-102"],
+    "similar_fails": ["FAIL-103"],
+    "edge_case_notes": "Multi-color DTG prints are the most complex to assess — more colors means more potential for color accuracy issues, bleeding between adjacent zones, and resolution loss in fine details. This sample demonstrates ideal execution across all dimensions.",
+    "distinguishing_factor": "High-quality multi-color DTG print. The key indicator of quality here is the crisp color-to-color boundaries and full saturation — compare with FAIL-103 where color muddying occurs at boundaries."
+  },
+
+  "human_reviewer": "James Torres",
+  "review_date": "2026-05-16",
+  "reviewer_notes": "Excellent multi-color DTG execution. This is the gold standard for complex color work. Use as reference when assessing other multi-color prints — the color separation and saturation here represent what 'ideal' looks like. Note the absence of any texture variation, which DTG sometimes produces on lighter fabric weights."
+}

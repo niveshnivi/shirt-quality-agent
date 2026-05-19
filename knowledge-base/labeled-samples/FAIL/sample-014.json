@@ -1,0 +1,19 @@
+{
+  "sample_id": "FAIL-014",
+  "image_ref": "s3://quality-standards-source/labeled-samples/FAIL/faded-landscape-black-tee.png",
+  "verdict": "FAIL",
+  "score": 44,
+  "description": "Mountain landscape scene on black t-shirt. Design should show vibrant sunset colors (orange, pink, purple) over mountain silhouettes. ACTUAL RESULT: colors are severely washed out — entire design appears faded and desaturated, as if printed at 40% opacity.",
+  "assessment": {
+    "color_accuracy": { "score": 25, "notes": "CRITICAL FAILURE. Severe desaturation across all color channels. Orange appears as pale peach, purple as light gray-lavender, pink as barely-visible blush. Delta-E exceeds 12.0 for the orange tones. Saturation is approximately 35% of design file — well below the 85% minimum." },
+    "print_resolution": { "score": 75, "notes": "Resolution appears adequate under the desaturation. Edges are defined but hard to assess fully." },
+    "alignment": { "score": 85, "notes": "Centering is acceptable." },
+    "color_bleeding": { "score": 80, "notes": "No bleeding — ink is too thin/light to bleed." },
+    "contrast": { "score": 30, "notes": "CRITICAL FAILURE. Washed-out pastels on black fabric have contrast ratio of approximately 2.5:1 for the lighter elements. Mountain silhouettes barely distinguishable from the black fabric." },
+    "fabric_compatibility": { "score": 35, "notes": "White underbase is clearly insufficient — black fabric showing through all colored areas, causing the washed-out appearance. Underbase coverage estimated at 60% when it should be 95%+." }
+  },
+  "failure_categories": ["color_accuracy", "contrast", "fabric_compatibility"],
+  "human_reviewer": "James Rodriguez",
+  "review_date": "2026-04-14",
+  "reviewer_notes": "Triple failure — all related to one root cause: insufficient white underbase on black fabric. Without proper underbase, the black fabric absorbs and mutes all colors. This is a printer settings error (underbase layer too thin or single-pass when it needs double-pass). The design file is vibrant; the execution lost all that vibrancy."
+}

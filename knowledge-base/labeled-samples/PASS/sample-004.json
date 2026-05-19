@@ -1,0 +1,18 @@
+{
+  "sample_id": "PASS-004",
+  "image_ref": "s3://quality-standards-source/labeled-samples/PASS/watercolor-floral-white-tee.png",
+  "verdict": "PASS",
+  "score": 86,
+  "description": "Watercolor-style floral arrangement on white women's fitted t-shirt. Soft pink, lavender, and sage green flowers with delicate brush-stroke edges. Center chest, medium size (10 inch width).",
+  "assessment": {
+    "color_accuracy": { "score": 88, "notes": "Soft pastels reproduced accurately. Delta-E 2.1 on the lavender tones. Sage green matches within Delta-E 1.5." },
+    "print_resolution": { "score": 82, "notes": "Watercolor edges intentionally soft — not a resolution issue. Petal details preserved. Fine brush strokes at 0.3pt still visible." },
+    "alignment": { "score": 90, "notes": "Centered within 2mm. Good vertical position for fitted cut (slightly higher than standard unisex)." },
+    "color_bleeding": { "score": 85, "notes": "Intentional soft edges make bleeding assessment nuanced. No UNINTENTIONAL bleeding detected. Color transitions match design file." },
+    "contrast": { "score": 84, "notes": "Pastels on white: lowest contrast element (light pink) has ratio 3.2:1. Acceptable as decorative elements." },
+    "fabric_compatibility": { "score": 90, "notes": "White smooth fabric ideal for pastels. No color interference. Soft hand feel maintained." }
+  },
+  "human_reviewer": "Maria Chen",
+  "review_date": "2026-04-20",
+  "reviewer_notes": "Important edge case — watercolor designs have intentionally soft edges. Do NOT flag soft transitions as blur/bleeding. Compare against design file to distinguish intentional softness from print defects."
+}

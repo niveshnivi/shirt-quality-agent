@@ -1,0 +1,169 @@
+{
+  "sample_id": "FAIL-105",
+  "image_ref": "s3://shirt-quality-standards-123456789012/labeled-samples/images/FAIL-105-color-bleeding-white.jpg",
+  "has_real_image": false,
+
+  "verdict": "FAIL",
+  "score": 40,
+  "confidence": 91,
+
+  "description": "White cotton t-shirt with center-chest multi-color screen print. The design features adjacent color zones (red, blue, green) that have experienced severe ink bleeding/migration. Color boundaries are diffuse rather than sharp, with ink migrating 3-8mm beyond intended edges. Adjacent colors mix at boundaries creating muddy purple, brown, and olive zones not present in the original design.",
+
+  "design_metadata": {
+    "style": "graphic_illustration",
+    "technique": "screen_print",
+    "color_count": 4,
+    "ink_colors": ["red", "blue", "green", "black"],
+    "design_type": "illustration_graphic",
+    "placement": "center_chest",
+    "design_coverage_percent": 40,
+    "expected_artifacts": [],
+    "source_resolution_dpi": 300,
+    "fabric_color": "white",
+    "fabric_type": "cotton_lightweight"
+  },
+
+  "dimensions": {
+    "print_resolution": {
+      "score": 60,
+      "weight": 0.25,
+      "severity": "moderate",
+      "notes": "Source resolution appears adequate but the bleeding obscures edge definition. Where bleeding hasn't occurred (black outlines, isolated single-color areas), lines are sharp. The resolution problem is secondary — caused by bleeding destroying edge clarity rather than source file issues.",
+      "measurements": {
+        "estimated_dpi": 280,
+        "fine_line_width_mm": 0.5,
+        "smallest_text_height_mm": 4,
+        "edge_clarity_impaired_by_bleeding": true
+      }
+    },
+    "color_accuracy": {
+      "score": 28,
+      "weight": 0.25,
+      "severity": "critical",
+      "notes": "Color accuracy is catastrophically compromised at all boundaries between different color zones. Where red meets blue: muddy purple (not in design). Where red meets green: brown/olive (not in design). Where blue meets green: teal/murky (not in design). Only the centers of large single-color areas retain accurate color. Approximately 40% of the design area shows unintended color mixing.",
+      "measurements": {
+        "delta_e": 25,
+        "ink_density_variance": "high",
+        "unintended_colors_created": 4,
+        "color_mixing_area_percent": 40,
+        "accurate_color_area_percent": 60
+      }
+    },
+    "alignment": {
+      "score": 80,
+      "weight": 0.20,
+      "severity": "none",
+      "notes": "Design placement is acceptable. The bleeding issue is unrelated to alignment/registration.",
+      "measurements": {
+        "horizontal_offset_mm": 1,
+        "vertical_offset_mm": 0,
+        "rotation_degrees": 0
+      }
+    },
+    "color_bleeding": {
+      "score": 10,
+      "weight": 0.15,
+      "severity": "critical",
+      "notes": "CRITICAL FAILURE: Severe ink migration across all color boundaries. Maximum bleed distance is 8mm — 16x the acceptable threshold. Every boundary between two different colors shows significant ink migration. The bleeding is worse at the bottom of the design (gravity + capillary action during wet ink phase).",
+      "measurements": {
+        "max_bleed_mm": 8.0,
+        "average_bleed_mm": 4.5,
+        "acceptable_threshold_mm": 0.5,
+        "affected_area_percent": 40,
+        "affected_boundaries_percent": 100,
+        "gravity_gradient": "worse_at_bottom"
+      }
+    },
+    "contrast": {
+      "score": 55,
+      "weight": 0.10,
+      "severity": "moderate",
+      "notes": "The muddy mixed-color zones reduce overall contrast. Where colors should have sharp boundaries creating visual impact, instead there are gradual dirty transitions. The design's intended graphic punch is completely lost at color interfaces.",
+      "measurements": {
+        "contrast_ratio": "5:1",
+        "readability_distance_m": 1.5,
+        "boundary_sharpness": "severely_degraded"
+      }
+    },
+    "fabric_compatibility": {
+      "score": 30,
+      "weight": 0.05,
+      "severity": "severe",
+      "notes": "Lightweight cotton is likely a major contributor to the bleeding. The thin, loosely-woven fabric allows ink to wick through the fiber matrix via capillary action. This fabric weight is inappropriate for adjacent multi-color screen printing without a barrier coat or ink formulation change.",
+      "measurements": {
+        "ink_adhesion": "excessive_absorption",
+        "fabric_distortion": "none",
+        "hand_feel": "saturated_stiff",
+        "wicking_observed": true,
+        "fabric_weight_gsm": 130
+      }
+    }
+  },
+
+  "defects": [
+    {
+      "defect_id": "DEF-FAIL105-01",
+      "name": "severe_color_bleeding",
+      "category": "bleeding",
+      "type": "ink_migration",
+      "severity": "critical",
+      "location": "all_color_boundaries",
+      "description": "Ink has migrated 3-8mm beyond intended boundaries at every interface between different color zones. Maximum bleed at bottom-center where gravity assists capillary wicking.",
+      "measurements": {
+        "max_bleed_mm": 8.0,
+        "min_bleed_mm": 3.0,
+        "average_bleed_mm": 4.5,
+        "boundaries_affected": "all",
+        "worst_location": "bottom_center",
+        "gravity_pattern": true
+      },
+      "acceptable_threshold": "Maximum 0.5mm bleed at any boundary. This exceeds by 16x.",
+      "remediation": "1) Switch to heavier fabric weight (180+ GSM). 2) Use quick-dry/high-viscosity ink formulation. 3) Flash-cure each color before applying next. 4) Apply underbase barrier coat before colors."
+    },
+    {
+      "defect_id": "DEF-FAIL105-02",
+      "name": "unintended_color_mixing",
+      "category": "color",
+      "type": "boundary_contamination",
+      "severity": "severe",
+      "location": "all_color_interfaces",
+      "description": "Adjacent colors have mixed in bleed zones creating 4 unintended colors not present in the design (purple, brown, olive, teal). These muddy mixed zones span 2-6mm at each boundary.",
+      "measurements": {
+        "unintended_colors_count": 4,
+        "mixing_zone_width_mm_avg": 4,
+        "mixing_zone_area_percent": 25,
+        "original_design_colors_uncontaminated_percent": 60
+      },
+      "acceptable_threshold": "Zero unintended color creation at boundaries",
+      "remediation": "Eliminate bleeding (see DEF-FAIL105-01 remediation) and color mixing resolves automatically"
+    }
+  ],
+
+  "root_cause": {
+    "primary": "fabric_selection",
+    "secondary": "ink_formulation",
+    "analysis": "The primary root cause is using lightweight (130 GSM) loosely-woven cotton for adjacent multi-color screen printing. The fiber gaps allow liquid ink to wick via capillary action into adjacent areas. Contributing: the ink formulation appears to be standard viscosity rather than high-viscosity quick-set formula appropriate for lightweight fabrics. The gravity gradient (worse at bottom) confirms the ink was mobile/liquid for too long after application.",
+    "prevention": "1) Fabric selection: minimum 160 GSM, preferably 180+ GSM cotton for multi-color adjacent prints. 2) Ink specification: use high-viscosity quick-flash formula for any fabric under 200 GSM. 3) Process: flash-cure each color to gel state before applying next adjacent color. 4) Quality gate: reject lightweight fabric orders for designs with adjacent color boundaries. 5) Sample test: print small test on actual production fabric before full run.",
+    "contributing_factors": ["lightweight_fabric_130gsm", "standard_viscosity_ink", "no_flash_between_colors", "adjacent_color_zones_in_design", "capillary_wicking"]
+  },
+
+  "spatial": {
+    "design_bounds_percent": { "x": 20, "y": 15, "width": 60, "height": 55 },
+    "defect_zones": [
+      { "zone": "all_boundaries_bleeding", "bounds_percent": { "x": 20, "y": 15, "width": 60, "height": 55 } },
+      { "zone": "worst_bleeding_bottom", "bounds_percent": { "x": 25, "y": 45, "width": 50, "height": 25 } }
+    ],
+    "placement_offset_mm": { "horizontal": 1, "vertical": 0 }
+  },
+
+  "comparisons": {
+    "similar_passes": ["PASS-104", "PASS-101"],
+    "similar_fails": ["FAIL-102"],
+    "edge_case_notes": "Minor bleeding (0.3-0.5mm) at color boundaries is acceptable in screen printing. The threshold is 0.5mm. This sample at 3-8mm is catastrophic. IMPORTANT: Do not confuse intentional gradient transitions (smooth, designed, consistent) with bleed (irregular, uncontrolled, gravity-affected). The gravity gradient is a key diagnostic signal — designed gradients don't get worse at the bottom.",
+    "distinguishing_factor": "Diagnostic signals for bleeding vs. intentional gradient: (1) Gravity pattern — bleeding worse at bottom, designed gradients are directionally consistent; (2) Irregularity — bleeding varies randomly along a boundary, gradients are smooth; (3) Muddiness — bleeding creates dirty mixed colors, gradients use clean intermediate tones; (4) Unexpected colors — bleeding creates colors not in the design spec."
+  },
+
+  "human_reviewer": "Maria Chen",
+  "review_date": "2026-05-16",
+  "reviewer_notes": "Classic capillary wicking failure on lightweight fabric. The agent should identify bleeding with high confidence. Key diagnostic: the gravity gradient (worse at bottom) is pathognomonic for wet-ink migration. Training priorities: (1) Learn to distinguish bleeding from designed gradients, (2) Recognize gravity patterns, (3) Flag fabric weight as root cause when bleeding is observed. Root cause matters for prevention — the fix isn't 'print better' but 'don't print adjacent colors on 130 GSM cotton.'"
+}

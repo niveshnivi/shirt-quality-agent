@@ -1,0 +1,112 @@
+{
+  "sample_id": "PASS-101",
+  "image_ref": "s3://shirt-quality-standards-123456789012/labeled-samples/images/PASS-101-lucky-cat-cream.jpg",
+  "has_real_image": true,
+
+  "verdict": "PASS",
+  "score": 91,
+  "confidence": 95,
+
+  "description": "Cream/off-white crew-neck t-shirt with large center-chest screen print. Design features a Japanese Maneki-neko (lucky cat) illustration inside a bordered frame with radiating lines, Japanese text '神を信じる', brand mark 'KIIKII', and bold 'ORIGINAL' text below. Single-color print using deep cobalt blue ink on light fabric.",
+
+  "design_metadata": {
+    "style": "japanese_pop_art",
+    "technique": "screen_print",
+    "color_count": 1,
+    "ink_colors": ["cobalt_blue"],
+    "design_type": "illustration_with_typography",
+    "placement": "center_chest_full",
+    "design_coverage_percent": 65,
+    "expected_artifacts": [],
+    "source_resolution_dpi": 300,
+    "fabric_color": "cream",
+    "fabric_type": "cotton_jersey"
+  },
+
+  "dimensions": {
+    "print_resolution": {
+      "score": 93,
+      "weight": 0.25,
+      "severity": "none",
+      "notes": "All lines are crisp and well-defined. Radiating lines around the frame are sharp with consistent width. Japanese characters are legible with clean strokes. No pixelation or stairstepping visible on any curved elements of the cat illustration.",
+      "measurements": {
+        "estimated_dpi": 300,
+        "fine_line_width_mm": 0.8,
+        "smallest_text_height_mm": 4
+      }
+    },
+    "color_accuracy": {
+      "score": 94,
+      "weight": 0.25,
+      "severity": "none",
+      "notes": "Single-color design simplifies color assessment. The cobalt blue is consistent across all printed areas — same density in the solid fill areas (frame borders, cat body) as in the fine line work (radiating lines, text). No visible density variation between top and bottom of design.",
+      "measurements": {
+        "delta_e": 1.5,
+        "ink_density_variance": "low"
+      }
+    },
+    "alignment": {
+      "score": 90,
+      "weight": 0.20,
+      "severity": "none",
+      "notes": "Design is well-centered horizontally on the garment. Vertical placement sits at standard center-chest position. The frame borders are parallel to the shirt's neckline. Minor observation: the design appears approximately 2mm left of absolute center, but this is within acceptable tolerance.",
+      "measurements": {
+        "horizontal_offset_mm": 2,
+        "vertical_offset_mm": 0,
+        "rotation_degrees": 0
+      }
+    },
+    "color_bleeding": {
+      "score": 90,
+      "weight": 0.15,
+      "severity": "none",
+      "notes": "Clean edges throughout. The boundary between blue ink and cream fabric is sharp on all elements. No feathering visible on the fine radiating lines. The 'ORIGINAL' block letters have crisp edges with no ink migration into the fabric weave.",
+      "measurements": {
+        "max_bleed_mm": 0.2,
+        "affected_area_percent": 0
+      }
+    },
+    "contrast": {
+      "score": 92,
+      "weight": 0.10,
+      "severity": "none",
+      "notes": "Deep cobalt blue on cream fabric provides excellent contrast. All elements are immediately readable from standard viewing distance. The Japanese text and brand mark are both legible despite being smaller elements.",
+      "measurements": {
+        "contrast_ratio": "9:1",
+        "readability_distance_m": 3
+      }
+    },
+    "fabric_compatibility": {
+      "score": 88,
+      "weight": 0.05,
+      "severity": "none",
+      "notes": "Cotton jersey fabric accepts the screen print ink well. No visible texture interference — the print sits smoothly on the fabric surface. Slight fabric weave texture visible through lighter ink areas is normal for screen printing on jersey knit.",
+      "measurements": {
+        "ink_adhesion": "good",
+        "fabric_distortion": "none",
+        "hand_feel": "soft_print"
+      }
+    }
+  },
+
+  "defects": [],
+
+  "root_cause": null,
+
+  "spatial": {
+    "design_bounds_percent": { "x": 15, "y": 10, "width": 70, "height": 75 },
+    "defect_zones": [],
+    "placement_offset_mm": { "horizontal": -2, "vertical": 0 }
+  },
+
+  "comparisons": {
+    "similar_passes": ["PASS-001"],
+    "similar_fails": [],
+    "edge_case_notes": "Single-color screen prints are the easiest to assess — fewer variables. The large design coverage area (65%) means any defects would be immediately visible, which increases confidence in a PASS verdict.",
+    "distinguishing_factor": "Clean single-color execution. This is the gold standard for screen print quality."
+  },
+
+  "human_reviewer": "Maria Chen",
+  "review_date": "2026-05-15",
+  "reviewer_notes": "Excellent single-color screen print execution. The Maneki-neko illustration has clean curves and the typography is sharp. Use as reference standard for single-color illustration prints on light-colored garments. The slight off-center (2mm) is well within tolerance and wouldn't be noticed by end consumers."
+}

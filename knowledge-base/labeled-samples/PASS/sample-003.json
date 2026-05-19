@@ -1,0 +1,18 @@
+{
+  "sample_id": "PASS-003",
+  "image_ref": "s3://quality-standards-source/labeled-samples/PASS/typography-motivation-gray-tee.png",
+  "verdict": "PASS",
+  "score": 91,
+  "description": "Motivational typography design on heather gray t-shirt. Large bold 'NEVER GIVE UP' in black with smaller script subtitle 'the journey is the reward' in dark gray below. Center chest placement.",
+  "assessment": {
+    "color_accuracy": { "score": 95, "notes": "Black text is true black. Dark gray subtitle maintains intended tone. Delta-E 0.8." },
+    "print_resolution": { "score": 88, "notes": "Bold text perfectly sharp. Script subtitle at 10pt is crisp and readable. Slight texture interaction on heather fabric but within tolerance." },
+    "alignment": { "score": 93, "notes": "Text block centered within 1mm horizontal. Subtitle properly aligned below main text with consistent 8mm spacing." },
+    "color_bleeding": { "score": 95, "notes": "No bleeding — single color elements with no adjacent color boundaries." },
+    "contrast": { "score": 90, "notes": "Black on heather gray: contrast ratio 8:1. Dark gray subtitle on heather gray: ratio 4.2:1. Both above thresholds." },
+    "fabric_compatibility": { "score": 87, "notes": "Heather texture slightly visible through lighter ink areas of subtitle. Acceptable per tri-blend tolerance rules." }
+  },
+  "human_reviewer": "Sarah Kim",
+  "review_date": "2026-04-18",
+  "reviewer_notes": "Good typography print on textured fabric. The heather showing through the dark gray subtitle is expected and acceptable — it's not ink failure, it's fabric character."
+}

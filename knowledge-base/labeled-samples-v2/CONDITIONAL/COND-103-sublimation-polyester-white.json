@@ -1,0 +1,145 @@
+{
+  "sample_id": "COND-103",
+  "image_ref": "s3://shirt-quality-standards-123456789012/labeled-samples/images/COND-103-sublimation-polyester-white.jpg",
+  "has_real_image": false,
+
+  "verdict": "CONDITIONAL",
+  "score": 72,
+  "confidence": 68,
+
+  "description": "White polyester athletic t-shirt with all-over sublimation print featuring geometric pattern in blue, orange, and white. The sublimation has good color vibrancy overall but shows a horizontal band (approximately 2cm wide) across the mid-chest area where color saturation drops by 15-20%. This could be a pressure inconsistency during the heat press phase, or it could be within normal variation for all-over sublimation. The band is subtle and only visible in direct comparison to adjacent areas.",
+
+  "design_metadata": {
+    "style": "geometric_abstract",
+    "technique": "sublimation",
+    "color_count": 3,
+    "ink_colors": ["blue_gradient", "orange_gradient", "white_negative_space"],
+    "design_type": "all_over_pattern",
+    "placement": "full_front",
+    "design_coverage_percent": 95,
+    "expected_artifacts": ["minor_seam_line_gaps", "slight_color_shift_at_fabric_edges"],
+    "source_resolution_dpi": 300,
+    "fabric_color": "white",
+    "fabric_type": "polyester_performance"
+  },
+
+  "dimensions": {
+    "print_resolution": {
+      "score": 88,
+      "weight": 0.25,
+      "severity": "none",
+      "notes": "Sublimation achieves excellent resolution — the geometric patterns have crisp edges and clean angles. No pixelation or stepping visible. The gaseous ink transfer creates smooth color fills without the dot patterns visible in other techniques.",
+      "measurements": {
+        "estimated_dpi": 300,
+        "fine_line_width_mm": 0.3,
+        "smallest_text_height_mm": 2,
+        "edge_sharpness": "excellent"
+      }
+    },
+    "color_accuracy": {
+      "score": 68,
+      "weight": 0.25,
+      "severity": "minor",
+      "notes": "Colors are vibrant in 90% of the design area. The problematic horizontal band shows 15-20% saturation loss compared to adjacent areas. In isolation, the band's colors would still appear acceptable — but the inconsistency against surrounding areas creates a visible stripe. This is the core CONDITIONAL question: is 15% variation within spec for all-over sublimation?",
+      "measurements": {
+        "delta_e_overall": 2.5,
+        "delta_e_in_band": 5.8,
+        "saturation_drop_in_band_percent": 18,
+        "band_width_mm": 20,
+        "band_position": "mid_chest_horizontal"
+      }
+    },
+    "alignment": {
+      "score": 82,
+      "weight": 0.20,
+      "severity": "none",
+      "notes": "All-over sublimation alignment is assessed by pattern continuity at seams and edges. The pattern tiles correctly with no visible breaks at side seams. Slight 3mm offset visible at shoulder seam where front and back panels meet, but this is within normal tolerance for cut-and-sew sublimation.",
+      "measurements": {
+        "seam_offset_mm": 3,
+        "pattern_continuity": "good",
+        "edge_trim_consistency": "adequate"
+      }
+    },
+    "color_bleeding": {
+      "score": 85,
+      "weight": 0.15,
+      "severity": "none",
+      "notes": "Sublimation doesn't experience traditional 'bleeding' since ink becomes gas and bonds molecularly with polyester fibers. Color boundaries between blue and orange zones are sharp. No capillary wicking possible with sublimation technique.",
+      "measurements": {
+        "max_bleed_mm": 0,
+        "affected_area_percent": 0,
+        "technique_note": "Sublimation is inherently bleed-free"
+      }
+    },
+    "contrast": {
+      "score": 78,
+      "weight": 0.10,
+      "severity": "minor",
+      "notes": "Good contrast overall. The horizontal banding slightly reduces contrast in the affected zone. Blue and orange against white have strong visual impact. The geometric patterns read clearly from distance.",
+      "measurements": {
+        "contrast_ratio": "8:1",
+        "contrast_in_band_ratio": "6:1",
+        "readability_distance_m": 4
+      }
+    },
+    "fabric_compatibility": {
+      "score": 65,
+      "weight": 0.05,
+      "severity": "minor",
+      "notes": "Polyester is the ideal substrate for sublimation — molecular bonding occurs with the polymer fibers. However, the banding suggests possible pressure variation during heat transfer, which is a fabric-process interaction issue. The fabric's weave may have a density variation in that zone affecting ink absorption.",
+      "measurements": {
+        "ink_adhesion": "molecular_bond",
+        "fabric_distortion": "minimal",
+        "hand_feel": "no_texture_change",
+        "pressure_uniformity_concern": true
+      }
+    }
+  },
+
+  "defects": [
+    {
+      "defect_id": "DEF-COND103-01",
+      "name": "horizontal_saturation_band",
+      "category": "color",
+      "type": "pressure_inconsistency",
+      "severity": "minor_to_moderate",
+      "location": "horizontal_mid_chest",
+      "description": "A horizontal band approximately 20mm wide where color saturation is 15-20% lower than adjacent areas. The band runs the full width of the garment. Edges of the band are gradual (not sharp), suggesting pressure gradient rather than hard mechanical boundary.",
+      "measurements": {
+        "band_width_mm": 20,
+        "saturation_drop_percent": 18,
+        "band_edge_type": "gradual",
+        "full_width": true,
+        "visibility_rating": "subtle_but_present"
+      },
+      "acceptable_threshold": "Up to 10% saturation variation is acceptable for all-over sublimation. 18% is borderline — depends on whether the design draws attention to the area.",
+      "remediation": "Check heat press platen for warping. Verify pressure distribution with pressure paper. May need platen resurfacing or shimming."
+    }
+  ],
+
+  "root_cause": {
+    "primary": "equipment_calibration",
+    "secondary": "possible_fabric_variation",
+    "analysis": "The horizontal band pattern strongly suggests heat press pressure inconsistency. During sublimation, temperature AND pressure must be uniform across the entire surface. A low-pressure zone reduces ink transfer efficiency, resulting in lower saturation. The gradual edges of the band rule out a physical obstruction (which would create sharp boundaries) and suggest either: (1) platen warping creating a concave zone, or (2) pad/blanket compression loss in that area.",
+    "prevention": "1) Test heat press uniformity with thermal paper and pressure-sensitive film monthly. 2) Rotate blankets and replace when compression loss exceeds 10%. 3) Inspect platen flatness quarterly. 4) Run test sublimation on white polyester before each production batch to verify uniformity."
+  },
+
+  "spatial": {
+    "design_bounds_percent": { "x": 0, "y": 0, "width": 100, "height": 100 },
+    "defect_zones": [
+      { "zone": "saturation_band", "bounds_percent": { "x": 0, "y": 38, "width": 100, "height": 12 } }
+    ],
+    "placement_offset_mm": { "horizontal": 0, "vertical": 0 }
+  },
+
+  "comparisons": {
+    "similar_passes": ["PASS-104"],
+    "similar_fails": ["FAIL-102"],
+    "edge_case_notes": "Sublimation banding is tricky because: (1) All sublimation has SOME variation — zero variation is unrealistic; (2) The visibility depends on the design — a busy geometric pattern may hide it while a solid color area would expose it; (3) Whether it's acceptable depends on where it falls on the garment. This sample's band falls in a high-visibility mid-chest zone, making it more problematic than if it were at the hem.",
+    "distinguishing_factor": "The 18% saturation variation exceeds the 10% guideline but is below catastrophic levels. The CONDITIONAL verdict is appropriate because: it's visible on close inspection, it's in a prominent zone, BUT it's subtle enough that most end consumers wouldn't notice without side-by-side comparison. Human review needed to assess consumer impact."
+  },
+
+  "human_reviewer": "Sarah Kim",
+  "review_date": "2026-05-16",
+  "reviewer_notes": "IMPORTANT training case for sublimation assessment. The agent needs to learn: (1) All sublimation has variation — zero tolerance is unrealistic; (2) The threshold is 10% saturation variance; (3) Location matters — same defect at hem vs. chest has different impact; (4) Band width matters — 5mm band is ignorable, 20mm band is problematic. This sits RIGHT at the CONDITIONAL boundary. Route to human review rather than auto-failing."
+}

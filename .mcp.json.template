@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "shirt-quality": {
+      "command": "node",
+      "args": ["<ABS_PATH_TO_REPO>/mcp-server/dist/index.js"],
+      "env": {
+        "SHIRT_QUALITY_AGENT_ID": "YOUR_AGENT_ID",
+        "SHIRT_QUALITY_AGENT_ALIAS_ID": "YOUR_AGENT_ALIAS_ID",
+        "DECISIONS_TABLE": "shirt-quality-decisions",
+        "AUDIT_TABLE": "shirt-quality-audit-trail",
+        "AWS_REGION": "us-west-2",
+        "SHIRT_QUALITY_API_URL": "https://YOUR_API_GW_ID.execute-api.us-west-2.amazonaws.com",
+        "SHIRT_QUALITY_API_KEY": ""
+      }
+    }
+  }
+}

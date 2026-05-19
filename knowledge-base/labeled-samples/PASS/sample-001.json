@@ -1,0 +1,18 @@
+{
+  "sample_id": "PASS-001",
+  "image_ref": "s3://quality-standards-source/labeled-samples/PASS/geometric-wolf-white-tee.png",
+  "verdict": "PASS",
+  "score": 94,
+  "description": "Geometric wolf head design on white crew-neck t-shirt. Design uses navy blue, teal, and gold triangular facets forming a wolf face. Centered on chest.",
+  "assessment": {
+    "color_accuracy": { "score": 95, "notes": "Delta-E 1.2 across all color zones. Navy and teal tones match design file precisely." },
+    "print_resolution": { "score": 96, "notes": "Sharp edges on all geometric facets. No pixelation visible. Fine lines between triangles are crisp at 0.5pt." },
+    "alignment": { "score": 92, "notes": "Centered within 2mm horizontal, 3mm vertical. Well within tolerances for center chest placement." },
+    "color_bleeding": { "score": 93, "notes": "No bleeding between adjacent color facets. Clean transitions between navy and teal sections." },
+    "contrast": { "score": 95, "notes": "Dark design elements on white fabric. Contrast ratio 12:1. Excellent readability." },
+    "fabric_compatibility": { "score": 94, "notes": "Smooth jersey fabric. No texture interference. Print feels soft to touch." }
+  },
+  "human_reviewer": "Maria Chen",
+  "review_date": "2026-04-12",
+  "reviewer_notes": "Textbook quality print. Use as reference standard for geometric designs."
+}

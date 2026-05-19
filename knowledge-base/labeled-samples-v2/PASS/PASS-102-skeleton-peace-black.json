@@ -1,0 +1,113 @@
+{
+  "sample_id": "PASS-102",
+  "image_ref": "s3://shirt-quality-standards-123456789012/labeled-samples/images/PASS-102-skeleton-peace-black.jpg",
+  "has_real_image": true,
+
+  "verdict": "PASS",
+  "score": 88,
+  "confidence": 90,
+
+  "description": "Black cotton crop-top t-shirt with large white skeleton hand making a peace sign. Center-chest placement. Single-color white ink on black fabric. Design has detailed bone anatomy with shading achieved through line weight variation rather than halftones.",
+
+  "design_metadata": {
+    "style": "graphic_illustration",
+    "technique": "screen_print",
+    "color_count": 1,
+    "ink_colors": ["white"],
+    "design_type": "illustration",
+    "placement": "center_chest",
+    "design_coverage_percent": 35,
+    "expected_artifacts": [],
+    "source_resolution_dpi": 300,
+    "fabric_color": "black",
+    "fabric_type": "cotton_jersey"
+  },
+
+  "dimensions": {
+    "print_resolution": {
+      "score": 90,
+      "weight": 0.25,
+      "severity": "none",
+      "notes": "Bone detail lines are crisp with good definition. The finger joints and knuckle creases are clearly rendered. Line weight transitions from thick to thin are smooth without stepping artifacts. Small text at the wrist area is legible.",
+      "measurements": {
+        "estimated_dpi": 280,
+        "fine_line_width_mm": 0.5,
+        "smallest_text_height_mm": 3
+      }
+    },
+    "color_accuracy": {
+      "score": 86,
+      "weight": 0.25,
+      "severity": "minor",
+      "notes": "White ink on black fabric is inherently challenging. The white is opaque and bright in the center mass areas (palm, finger bodies). Slight translucency visible in the thinnest line areas where the black fabric shows through marginally. This is normal for single-pass white screen printing and not a defect.",
+      "measurements": {
+        "delta_e": 3.2,
+        "ink_density_variance": "moderate",
+        "opacity_note": "Thin lines show 5-10% substrate bleed-through, normal for white-on-black"
+      }
+    },
+    "alignment": {
+      "score": 92,
+      "weight": 0.20,
+      "severity": "none",
+      "notes": "Well-centered on the garment. The design is properly positioned for a crop top — slightly higher than standard t-shirt placement to account for the shorter hem. The hand illustration is vertically aligned (fingers point straight up).",
+      "measurements": {
+        "horizontal_offset_mm": 1,
+        "vertical_offset_mm": -5,
+        "rotation_degrees": 0
+      }
+    },
+    "color_bleeding": {
+      "score": 87,
+      "weight": 0.15,
+      "severity": "none",
+      "notes": "Edges are clean. White ink boundaries against black fabric are sharp. No feathering on the finger outlines. The internal detail lines maintain their intended width without spreading.",
+      "measurements": {
+        "max_bleed_mm": 0.3,
+        "affected_area_percent": 0
+      }
+    },
+    "contrast": {
+      "score": 95,
+      "weight": 0.10,
+      "severity": "none",
+      "notes": "Maximum possible contrast — white on black. Design is immediately visible and readable from significant distance. The skeleton detail reads clearly even in the photo taken at distance in outdoor lighting.",
+      "measurements": {
+        "contrast_ratio": "15:1",
+        "readability_distance_m": 5
+      }
+    },
+    "fabric_compatibility": {
+      "score": 85,
+      "weight": 0.05,
+      "severity": "none",
+      "notes": "Cotton jersey handles the white ink well. Print sits on the fabric surface with good adhesion. No visible cracking or lifting. The crop top cut means less stress on the print area from tucking/bunching.",
+      "measurements": {
+        "ink_adhesion": "good",
+        "fabric_distortion": "none",
+        "hand_feel": "slight_texture"
+      }
+    }
+  },
+
+  "defects": [],
+
+  "root_cause": null,
+
+  "spatial": {
+    "design_bounds_percent": { "x": 25, "y": 15, "width": 50, "height": 60 },
+    "defect_zones": [],
+    "placement_offset_mm": { "horizontal": 1, "vertical": -5 }
+  },
+
+  "comparisons": {
+    "similar_passes": ["PASS-005"],
+    "similar_fails": ["FAIL-015"],
+    "edge_case_notes": "White-on-black prints are harder to assess than dark-on-light because ink opacity varies with line width. The slight translucency in thin lines is expected behavior, not a defect. Compare with FAIL-015 (cracked logo) where the white ink shows actual adhesion failure.",
+    "distinguishing_factor": "Key distinction: translucency in thin lines (normal, ink physics) vs. cracking/peeling in thick areas (defect, adhesion failure). This sample shows the former, which is acceptable."
+  },
+
+  "human_reviewer": "James Torres",
+  "review_date": "2026-05-15",
+  "reviewer_notes": "Clean white-on-black execution. The slight translucency in fine lines is inherent to the technique and should NOT be flagged as a defect. New QA reviewers sometimes mistake this for underinking — note the difference: underinking affects ALL areas uniformly, while this normal behavior only appears in sub-0.5mm lines. Good reference sample for training the agent on white-on-dark edge cases."
+}

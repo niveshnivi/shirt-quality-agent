@@ -1,0 +1,18 @@
+{
+  "sample_id": "PASS-002",
+  "image_ref": "s3://quality-standards-source/labeled-samples/PASS/retro-sunset-black-tee.png",
+  "verdict": "PASS",
+  "score": 88,
+  "description": "Retro sunset gradient design on black t-shirt. Horizontal stripes transitioning from deep purple at top through orange to yellow at bottom, with palm tree silhouettes. Full front print.",
+  "assessment": {
+    "color_accuracy": { "score": 85, "notes": "Delta-E 2.8 on the orange tones — slight warmth shift due to black fabric interaction. Within acceptable range." },
+    "print_resolution": { "score": 90, "notes": "Gradient transitions smooth with no banding. Palm tree silhouettes have clean edges." },
+    "alignment": { "score": 92, "notes": "Full front design centered within 4mm. Vertical position correct at 3.5 inches below collar." },
+    "color_bleeding": { "score": 87, "notes": "Minimal bleed at purple-to-orange transition zone (0.2mm). Acceptable for gradient work." },
+    "contrast": { "score": 88, "notes": "Vibrant colors pop against black fabric. Underbase fully blocking fabric color. No show-through." },
+    "fabric_compatibility": { "score": 90, "notes": "White underbase not visible at edges. No cracking. Good ink adhesion on cotton." }
+  },
+  "human_reviewer": "James Rodriguez",
+  "review_date": "2026-04-15",
+  "reviewer_notes": "Good example of gradient handling on dark fabric. The slight Delta-E shift on orange is characteristic of dark-fabric DTG and acceptable."
+}

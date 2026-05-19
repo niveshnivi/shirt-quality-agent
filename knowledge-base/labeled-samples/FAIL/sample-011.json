@@ -1,0 +1,19 @@
+{
+  "sample_id": "FAIL-011",
+  "image_ref": "s3://quality-standards-source/labeled-samples/FAIL/pixelated-eagle-navy-tee.png",
+  "verdict": "FAIL",
+  "score": 32,
+  "description": "Eagle graphic design on navy t-shirt. Large eagle head with American flag elements. Center chest. VISIBLE PIXELATION throughout the image — source file was clearly low resolution (estimated 72 DPI upscaled).",
+  "assessment": {
+    "color_accuracy": { "score": 70, "notes": "Colors approximately correct but hard to assess accurately due to resolution issues." },
+    "print_resolution": { "score": 15, "notes": "CRITICAL FAILURE. Severe pixelation visible — stairstepping on diagonal feather lines, blocky artifacts in gradient areas. Source file was clearly 72 DPI web image upscaled to print size. Eagle beak shows obvious square pixels." },
+    "alignment": { "score": 85, "notes": "Centered adequately but irrelevant given resolution failure." },
+    "color_bleeding": { "score": 60, "notes": "Difficult to assess — what appears as bleeding may be pixel interpolation artifacts from the upscale." },
+    "contrast": { "score": 75, "notes": "Adequate contrast but overall muddy appearance due to upscale smoothing." },
+    "fabric_compatibility": { "score": 80, "notes": "No fabric-related issues. Problem is source file, not print process." }
+  },
+  "failure_categories": ["print_resolution"],
+  "human_reviewer": "Sarah Kim",
+  "review_date": "2026-04-10",
+  "reviewer_notes": "Classic case of using a web-resolution image (72 DPI) for a print product. No amount of good printing can fix a bad source file. The upscaling algorithm introduced smoothing artifacts that make the entire design look like a low-res screenshot printed on a shirt. AUTO-FAIL regardless of other criteria."
+}

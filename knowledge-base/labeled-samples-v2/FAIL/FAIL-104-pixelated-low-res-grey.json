@@ -1,0 +1,161 @@
+{
+  "sample_id": "FAIL-104",
+  "image_ref": "s3://shirt-quality-standards-123456789012/labeled-samples/images/FAIL-104-pixelated-low-res-grey.jpg",
+  "has_real_image": false,
+
+  "verdict": "FAIL",
+  "score": 45,
+  "confidence": 93,
+
+  "description": "Grey cotton t-shirt with center-chest DTG print of a photographic/digital art design. The source image was clearly too low resolution for print production — visible pixelation throughout, jagged stairstepping on all diagonal and curved edges, and individual pixels discernible at normal viewing distance. The print execution itself is technically competent (no curing/adhesion issues), but the source artwork quality makes the output unacceptable.",
+
+  "design_metadata": {
+    "style": "digital_art_photographic",
+    "technique": "dtg_print",
+    "color_count": 8,
+    "ink_colors": ["full_color_cmyk_simulation"],
+    "design_type": "digital_art",
+    "placement": "center_chest",
+    "design_coverage_percent": 35,
+    "expected_artifacts": [],
+    "source_resolution_dpi": 72,
+    "fabric_color": "grey",
+    "fabric_type": "cotton_jersey"
+  },
+
+  "dimensions": {
+    "print_resolution": {
+      "score": 18,
+      "weight": 0.25,
+      "severity": "critical",
+      "notes": "CRITICAL: Source artwork is approximately 72 DPI at print size — the minimum for screen display but completely inadequate for textile printing (requires 150-300 DPI). Individual pixels are visible to the naked eye at arm's length. All curved edges show severe stairstepping. Fine details are blocky and unreadable. The 'blur' from low resolution is compounded by DTG printing which cannot add sharpness the source lacks.",
+      "measurements": {
+        "estimated_dpi": 72,
+        "required_minimum_dpi": 150,
+        "optimal_dpi": 300,
+        "pixel_size_at_print_mm": 0.85,
+        "stairstepping_severity": "severe",
+        "pixels_visible_at_distance_m": 1.5
+      }
+    },
+    "color_accuracy": {
+      "score": 65,
+      "weight": 0.25,
+      "severity": "minor",
+      "notes": "Ironically, the color reproduction is adequate. The DTG printer has correctly reproduced the colors present in the source file. The issue is not color accuracy but source quality. Individual color blocks (pixels) are the correct hue, just far too large.",
+      "measurements": {
+        "delta_e": 3.5,
+        "ink_density_variance": "low",
+        "color_accuracy_note": "Colors are correct — resolution is the problem"
+      }
+    },
+    "alignment": {
+      "score": 85,
+      "weight": 0.20,
+      "severity": "none",
+      "notes": "Design is properly centered and positioned. Alignment is not an issue.",
+      "measurements": {
+        "horizontal_offset_mm": 0,
+        "vertical_offset_mm": 2,
+        "rotation_degrees": 0
+      }
+    },
+    "color_bleeding": {
+      "score": 75,
+      "weight": 0.15,
+      "severity": "none",
+      "notes": "No actual ink bleeding. The edges appear blocky due to pixel boundaries, not ink migration. Each pixel-block has clean edges — the problem is that the pixel blocks themselves are the wrong abstraction level for print.",
+      "measurements": {
+        "max_bleed_mm": 0.2,
+        "affected_area_percent": 0,
+        "note": "Blocky edges are pixelation, not bleeding"
+      }
+    },
+    "contrast": {
+      "score": 60,
+      "weight": 0.10,
+      "severity": "minor",
+      "notes": "Contrast is adequate but the pixelation reduces perceived sharpness and readability. Fine details that would improve contrast (thin lines, text, subtle shading) are lost in the blocky pixel grid.",
+      "measurements": {
+        "contrast_ratio": "7:1",
+        "readability_distance_m": 2,
+        "perceived_sharpness": "very_low"
+      }
+    },
+    "fabric_compatibility": {
+      "score": 80,
+      "weight": 0.05,
+      "severity": "none",
+      "notes": "The DTG print itself is technically well-executed — good ink adhesion, no fabric distortion, proper curing. The failure is upstream (source quality), not in the printing process.",
+      "measurements": {
+        "ink_adhesion": "good",
+        "fabric_distortion": "none",
+        "hand_feel": "soft_print"
+      }
+    }
+  },
+
+  "defects": [
+    {
+      "defect_id": "DEF-FAIL104-01",
+      "name": "severe_pixelation",
+      "category": "resolution",
+      "type": "insufficient_source_resolution",
+      "severity": "critical",
+      "location": "entire_design",
+      "description": "Source artwork at 72 DPI is 2-4x below minimum acceptable resolution for textile printing. Individual pixels are visible as distinct colored squares at normal viewing distance (1-2m).",
+      "measurements": {
+        "source_dpi": 72,
+        "minimum_acceptable_dpi": 150,
+        "optimal_dpi": 300,
+        "pixel_visibility_distance_m": 1.5,
+        "affected_area_percent": 100
+      },
+      "acceptable_threshold": "Minimum 150 DPI at print size. Optimal 300 DPI. Below 150 is automatic FAIL.",
+      "remediation": "Cannot be fixed in post-processing — upscaling adds blur but doesn't restore detail. Must obtain higher resolution source artwork. AI upscaling may help in some cases but requires quality validation."
+    },
+    {
+      "defect_id": "DEF-FAIL104-02",
+      "name": "stairstepping_edges",
+      "category": "resolution",
+      "type": "aliasing_artifacts",
+      "severity": "severe",
+      "location": "all_curved_and_diagonal_edges",
+      "description": "All non-horizontal and non-vertical edges show visible stairstepping (jaggies). Curves appear as stepped blocks rather than smooth arcs. This is a direct consequence of low source resolution.",
+      "measurements": {
+        "step_size_mm": 0.85,
+        "affected_edges_percent": 80,
+        "smooth_edges_remaining_percent": 20
+      },
+      "acceptable_threshold": "Stairstepping must not be visible at 0.5m viewing distance. This is visible at 1.5m.",
+      "remediation": "Higher resolution source file eliminates this entirely"
+    }
+  ],
+
+  "root_cause": {
+    "primary": "source_file_quality",
+    "secondary": null,
+    "analysis": "The artwork submitted for printing was a web-resolution image (72 DPI), likely downloaded from a website or social media. At screen viewing sizes (a few hundred pixels), this appears acceptable. But when scaled to physical print size (approx 25cm wide), each pixel becomes 0.85mm — clearly visible to the human eye. The printing process executed correctly; the failure is entirely in the pre-production quality gate that should have rejected this file.",
+    "prevention": "1) Implement automated resolution check at file submission — reject anything below 150 DPI at target print size. 2) Display DPI warning to customers during upload with visual preview of expected print quality. 3) Offer AI upscaling service for files between 100-200 DPI (with customer approval). 4) Hard reject below 100 DPI with no override.",
+    "contributing_factors": ["no_resolution_quality_gate", "web_resolution_source_file", "no_pre_production_proof_review"]
+  },
+
+  "spatial": {
+    "design_bounds_percent": { "x": 22, "y": 18, "width": 56, "height": 50 },
+    "defect_zones": [
+      { "zone": "entire_design_pixelated", "bounds_percent": { "x": 22, "y": 18, "width": 56, "height": 50 } }
+    ],
+    "placement_offset_mm": { "horizontal": 0, "vertical": 2 }
+  },
+
+  "comparisons": {
+    "similar_passes": ["PASS-101", "PASS-104"],
+    "similar_fails": [],
+    "edge_case_notes": "Low resolution is distinct from other defect types because the PRINTING process may be flawless — the failure is in source material. The agent should assess both print quality AND source quality independently. A technically perfect print of a 72 DPI image is still a FAIL. IMPORTANT: Some artistic styles (pixel art, 8-bit retro) intentionally use visible pixels — check design metadata for style intent before flagging.",
+    "distinguishing_factor": "Key signal: uniform pixel grid visible across entire design. Unlike other defects (which are localized or irregular), pixelation creates a perfectly regular grid pattern. The regularity IS the diagnosis — nothing in printing creates a uniform rectangular grid artifact. If you see a regular grid: it's source resolution."
+  },
+
+  "human_reviewer": "Sarah Kim",
+  "review_date": "2026-05-16",
+  "reviewer_notes": "Source file quality failure. The agent must learn to identify pixelation independently from print quality. Training rule: if individual pixels are visible at 1m viewing distance, it's an automatic FAIL regardless of how well the print was executed. Exception: pixel art / 8-bit retro style where visible pixels are the aesthetic — but the metadata would indicate this. This sample's digital_art_photographic style means smooth output is expected."
+}

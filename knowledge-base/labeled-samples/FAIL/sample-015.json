@@ -1,0 +1,19 @@
+{
+  "sample_id": "FAIL-015",
+  "image_ref": "s3://quality-standards-source/labeled-samples/FAIL/cracked-logo-stretched-tee.png",
+  "verdict": "FAIL",
+  "score": 35,
+  "description": "Brand logo with thick block letters 'APEX' on black fitted t-shirt. VISIBLE CRACKING throughout the printed area — white ink has cracked along fold lines and stretch points, exposing black fabric beneath in a web-like pattern.",
+  "assessment": {
+    "color_accuracy": { "score": 70, "notes": "Where ink is intact, white is true white. But cracking exposes black fabric creating an unintended distressed look." },
+    "print_resolution": { "score": 72, "notes": "Source resolution adequate — cracking is a print durability issue, not resolution." },
+    "alignment": { "score": 90, "notes": "Design is centered." },
+    "color_bleeding": { "score": 88, "notes": "No bleeding." },
+    "contrast": { "score": 50, "notes": "Cracking reduces effective contrast — the white letters now appear gray/broken from distance." },
+    "fabric_compatibility": { "score": 10, "notes": "CRITICAL FAILURE. Print has cracked extensively, indicating: (1) ink deposit too thick/rigid, (2) wrong ink type for stretch fabric, or (3) improper curing temperature. The fitted shirt's stretch has destroyed the print integrity. Ink should flex with fabric — this ink is brittle." }
+  },
+  "failure_categories": ["fabric_compatibility"],
+  "human_reviewer": "Sarah Kim",
+  "review_date": "2026-04-16",
+  "reviewer_notes": "Ink cracking is a durability/process failure. This was either cured at too high a temperature (making ink brittle), used plastisol ink on a shirt that needs water-based for flex, or ink layer was too thick. This shirt would fail after first wash even if it looked okay initially. Note: some 'vintage crack' effects are intentional — verify against design file. This one was NOT intentional."
+}

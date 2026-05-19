@@ -1,0 +1,176 @@
+{
+  "sample_id": "COND-101",
+  "image_ref": "s3://shirt-quality-standards-123456789012/labeled-samples/images/COND-101-flame-text-pink.jpg",
+  "has_real_image": true,
+
+  "verdict": "CONDITIONAL",
+  "score": 68,
+  "confidence": 72,
+
+  "description": "Pink cotton crew-neck t-shirt with large center-chest typographic design featuring stylized flame/fire effect text. Multi-color gradient (orange to red to dark red) with black outline. The flame effect uses color transitions that show slight banding in the gradient zones. Text readability is impacted by the decorative treatment but intentionally so as part of the design style.",
+
+  "design_metadata": {
+    "style": "decorative_typography",
+    "technique": "dtg_print",
+    "color_count": 4,
+    "ink_colors": ["orange", "red", "dark_red", "black"],
+    "design_type": "typography_effect",
+    "placement": "center_chest",
+    "design_coverage_percent": 40,
+    "expected_artifacts": ["gradient_banding_acceptable_if_subtle"],
+    "source_resolution_dpi": 250,
+    "fabric_color": "pink",
+    "fabric_type": "cotton_jersey"
+  },
+
+  "dimensions": {
+    "print_resolution": {
+      "score": 65,
+      "weight": 0.25,
+      "severity": "minor",
+      "notes": "Source artwork shows signs of upscaling — some curves on letter forms have subtle stairstepping visible on close inspection. The flame tendrils have softer edges than expected, suggesting the source file may have been below 300 DPI. At arm's length viewing distance, this is not immediately apparent but a trained eye can spot it.",
+      "measurements": {
+        "estimated_dpi": 220,
+        "fine_line_width_mm": 0.8,
+        "smallest_text_height_mm": 12,
+        "stairstepping_visible": true,
+        "viewing_distance_threshold_m": 0.5
+      }
+    },
+    "color_accuracy": {
+      "score": 70,
+      "weight": 0.25,
+      "severity": "minor",
+      "notes": "The orange-to-red gradient shows visible banding with 4-5 discrete color steps rather than a smooth transition. This is a common DTG limitation with gradients. The black outline ink is solid and consistent. Individual flat-color areas (solid red, solid orange) are accurate, but the transition zones are where quality drops.",
+      "measurements": {
+        "delta_e": 4.5,
+        "ink_density_variance": "moderate",
+        "gradient_steps_visible": 5,
+        "banding_severity": "noticeable_on_inspection"
+      }
+    },
+    "alignment": {
+      "score": 78,
+      "weight": 0.20,
+      "severity": "minor",
+      "notes": "Design is centered horizontally but sits approximately 8mm lower than optimal center-chest positioning. The bottom of the flame effects extend close to the belly area. Not a defect per se, but suboptimal placement that makes the design feel 'low' on the garment.",
+      "measurements": {
+        "horizontal_offset_mm": 0,
+        "vertical_offset_mm": 8,
+        "rotation_degrees": 0,
+        "placement_note": "Slightly low — bottom of design at 60% of garment height"
+      }
+    },
+    "color_bleeding": {
+      "score": 62,
+      "weight": 0.15,
+      "severity": "moderate",
+      "notes": "The orange ink shows slight feathering into the pink fabric at the outermost flame tendrils. This creates a 'soft glow' effect that may be intentional (part of the flame aesthetic) or may be ink migration. The ambiguity is why this is CONDITIONAL — a designer review is needed to confirm intent. The black outline areas are crisp with no bleeding.",
+      "measurements": {
+        "max_bleed_mm": 1.2,
+        "affected_area_percent": 8,
+        "location": "outer_flame_tendrils",
+        "intentional_possible": true
+      }
+    },
+    "contrast": {
+      "score": 72,
+      "weight": 0.10,
+      "severity": "minor",
+      "notes": "Orange/red on pink fabric has moderate contrast. The black outlines help define the design, but the red portions of the flames can blend slightly with the pink substrate at distance. Readability of the text is adequate but not optimal.",
+      "measurements": {
+        "contrast_ratio": "4:1",
+        "readability_distance_m": 1.5
+      }
+    },
+    "fabric_compatibility": {
+      "score": 70,
+      "weight": 0.05,
+      "severity": "minor",
+      "notes": "Pink dyed fabric shows slight variation in ink absorption. The warm colors (orange, red) interact with the pink substrate to create subtle hue shifts. This is noticeable in the lighter orange areas where the pink shows through slightly, warming the orange beyond target.",
+      "measurements": {
+        "ink_adhesion": "adequate",
+        "fabric_distortion": "none",
+        "hand_feel": "moderate_texture",
+        "substrate_interaction": "hue_shift_in_light_ink_areas"
+      }
+    }
+  },
+
+  "defects": [
+    {
+      "defect_id": "DEF-COND101-01",
+      "name": "gradient_banding",
+      "category": "color",
+      "type": "banding",
+      "severity": "minor",
+      "location": "flame_gradient_zones",
+      "description": "Visible stepping in the orange-to-red color transition. 4-5 discrete bands visible instead of smooth gradient.",
+      "measurements": {
+        "band_count": 5,
+        "band_width_mm": 3,
+        "affected_area_percent": 25
+      },
+      "acceptable_threshold": "3 or fewer bands is acceptable; 4-5 is borderline",
+      "remediation": "Higher quality gradient dithering in RIP software, or redesign to use hard color breaks instead of gradient"
+    },
+    {
+      "defect_id": "DEF-COND101-02",
+      "name": "edge_feathering",
+      "category": "bleeding",
+      "type": "ink_migration",
+      "severity": "minor_to_moderate",
+      "location": "outer_flame_tendrils",
+      "description": "Orange ink feathers into pink fabric at thin flame extremities. May be intentional glow effect or ink migration.",
+      "measurements": {
+        "feather_width_mm": 1.2,
+        "affected_edges_percent": 30
+      },
+      "acceptable_threshold": "If intentional per design spec: acceptable. If unintentional: needs reprint.",
+      "remediation": "Confirm with design file whether glow effect is specified. If not, reduce ink volume at edges or add white underbase."
+    },
+    {
+      "defect_id": "DEF-COND101-03",
+      "name": "low_source_resolution",
+      "category": "resolution",
+      "type": "upscaling_artifacts",
+      "severity": "minor",
+      "location": "letter_form_curves",
+      "description": "Subtle stairstepping on curved letter forms suggests source artwork was below 300 DPI and upscaled.",
+      "measurements": {
+        "estimated_source_dpi": 180,
+        "stairstepping_severity": "subtle",
+        "visible_at_distance_m": 0.5
+      },
+      "acceptable_threshold": "Not visible at arm's length (0.6m) is acceptable; this is borderline",
+      "remediation": "Request higher resolution source artwork or apply vector tracing"
+    }
+  ],
+
+  "root_cause": {
+    "primary": "source_file_quality",
+    "secondary": "printer_settings",
+    "analysis": "The gradient banding suggests the RIP (Raster Image Processor) used insufficient dithering levels. The low resolution suggests the source artwork was not production-grade. The edge feathering may be a combination of thin ink coverage at flame tips and the pink fabric's absorption properties.",
+    "prevention": "Require 300+ DPI source files. Configure RIP for maximum gradient dithering. Test orange ink on pink fabric with small sample before full production run."
+  },
+
+  "spatial": {
+    "design_bounds_percent": { "x": 20, "y": 18, "width": 60, "height": 55 },
+    "defect_zones": [
+      { "zone": "gradient_bands", "bounds_percent": { "x": 25, "y": 30, "width": 50, "height": 30 } },
+      { "zone": "feathered_edges", "bounds_percent": { "x": 20, "y": 20, "width": 60, "height": 45 } }
+    ],
+    "placement_offset_mm": { "horizontal": 0, "vertical": 8 }
+  },
+
+  "comparisons": {
+    "similar_passes": ["PASS-104"],
+    "similar_fails": ["FAIL-103", "FAIL-106"],
+    "edge_case_notes": "This is a CONDITIONAL because the issues are ambiguous: (1) the edge feathering MIGHT be intentional, (2) the banding is at the threshold between minor and moderate, (3) the resolution issue is only visible on very close inspection. None of these individually would fail it, but collectively they create uncertainty that requires human review.",
+    "distinguishing_factor": "Key question for human reviewer: Is the edge feathering at flame tips intentional (glow effect) or unintentional (ink migration)? If intentional, this likely passes at 72+. If unintentional, it drops to FAIL territory around 58."
+  },
+
+  "human_reviewer": "Sarah Kim",
+  "review_date": "2026-05-16",
+  "reviewer_notes": "Classic CONDITIONAL case — multiple borderline issues that individually would pass but collectively create doubt. The gradient banding is the most concerning technical issue. The edge feathering needs designer confirmation. IMPORTANT FOR AGENT TRAINING: This is exactly the type of decision that should be routed to human review. The agent should NOT try to make the pass/fail call here — it should flag the ambiguity and defer."
+}
